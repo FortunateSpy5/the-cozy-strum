@@ -13,19 +13,20 @@ interface StickyPracticeDockProps {
   onChangeSpeed: (delta: number) => void;
   onTranspose: (delta: number) => void;
   onChangeFontSize: (larger: boolean) => void;
+  mobileMenu?: React.ReactNode; // phone-only overflow menu
 }
 
-const STEP_BTN = 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center hover:text-terracotta rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta font-bold';
-const DOCK_ICON_BTN = 'p-2 min-h-[44px] min-w-[40px] sm:min-w-[44px] rounded-xl bg-canvas border border-warm hover:border-terracotta text-espresso flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2';
+const STEP_BTN = 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] min-w-[36px] sm:min-w-[44px] flex items-center justify-center hover:text-terracotta rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta font-bold';
+const DOCK_ICON_BTN = 'p-2 min-h-[44px] min-w-[44px] rounded-xl bg-canvas border border-warm hover:border-terracotta text-espresso items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2';
 
 export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
   isScrolling, scrollSpeed, semitones, columnMode, fontSize, instrument,
   onToggleScroll, onChangeSpeed, onTranspose, onResetTranspose,
-  onToggleColumns, onChangeFontSize, onToggleInstrument, onOpenMetronome, onOpenShortcuts
+  onToggleColumns, onChangeFontSize, onToggleInstrument, onOpenMetronome, onOpenShortcuts, mobileMenu
 }) => {
   return (
     <div className="fixed bottom-3 sm:bottom-4 left-0 right-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pointer-events-none" role="toolbar" aria-label="Practice tools dock">
-      <div className="pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-2xl bg-surface border border-warm shadow-xl overflow-x-auto scrollbar-none transition-colors">
+      <div className="pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-2xl bg-surface border border-warm shadow-xl sm:overflow-x-auto scrollbar-none transition-colors">
         {/* Left: Auto-Scroll Group */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
@@ -52,7 +53,7 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
             >
               -
             </button>
-            <span className="px-1 font-bold text-espresso min-w-[34px] sm:min-w-[40px] text-center" aria-label={`Current speed ${scrollSpeed.toFixed(1)}x`}>
+            <span className="px-0.5 sm:px-1 font-bold text-espresso min-w-[30px] sm:min-w-[40px] text-center" aria-label={`Current speed ${scrollSpeed.toFixed(1)}x`}>
               {scrollSpeed.toFixed(1)}x
             </span>
             <button
@@ -85,7 +86,7 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
             <button
               onClick={onResetTranspose}
               type="button"
-              className="px-1.5 sm:px-2.5 py-1.5 min-h-[44px] min-w-[34px] sm:min-w-[40px] flex items-center justify-center font-bold text-espresso hover:text-terracotta text-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className="px-1 sm:px-2.5 py-1.5 min-h-[44px] min-w-[30px] sm:min-w-[40px] flex items-center justify-center font-bold text-espresso hover:text-terracotta text-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
               title="Reset transposition (0)"
               aria-label={`Reset transposition, currently ${semitones === 0 ? 'original key' : semitones > 0 ? `+${semitones}` : semitones}`}
             >
@@ -108,7 +109,7 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
           <button
             onClick={onToggleInstrument}
             type="button"
-            className={`${DOCK_ICON_BTN} font-mono text-xs gap-1`}
+            className={`hidden sm:flex ${DOCK_ICON_BTN} font-mono text-xs gap-1`}
             title={`Active: ${instrument}. Click to switch (I)`}
             aria-label={`Instrument: ${instrument}. Click to switch to ${instrument === 'guitar' ? 'ukulele' : 'guitar'}`}
           >
@@ -156,7 +157,7 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
           <button
             onClick={onOpenMetronome}
             type="button"
-            className={DOCK_ICON_BTN}
+            className={`hidden sm:flex ${DOCK_ICON_BTN}`}
             title="Open Metronome (M)"
             aria-label="Open metronome modal"
           >
@@ -172,6 +173,8 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
           >
             <Keyboard className="w-4 h-4" aria-hidden="true" />
           </button>
+
+          {mobileMenu}
         </div>
       </div>
     </div>

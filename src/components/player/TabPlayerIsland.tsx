@@ -16,6 +16,7 @@ import { usePlayerShortcuts } from './usePlayerShortcuts';
 import { useWakeLock } from './useWakeLock';
 import { usePerSongPracticeMemory } from './usePerSongPracticeMemory';
 import { SetlistGigDock } from './SetlistGigDock';
+import { MobileDockMenu } from './MobileDockMenu';
 
 interface TabPlayerIslandProps {
   metadata: SongMetadata;
@@ -68,6 +69,12 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
   });
 
   const isSideBySide = columnMode === 'two-column';
+  const toggleInstrument = () => setInstrument((prev) => (prev === 'guitar' ? 'ukulele' : 'guitar'));
+  const changeFontSize = (larger: boolean) => {
+    const sizes: ('sm' | 'base' | 'lg' | 'xl')[] = ['sm', 'base', 'lg', 'xl'];
+    const idx = sizes.indexOf(fontSize);
+    setFontSize(sizes[larger ? Math.min(sizes.length - 1, idx + 1) : Math.max(0, idx - 1)] ?? 'base');
+  };
 
   return (
     <div className="tab-player-container relative min-h-screen">
@@ -121,6 +128,14 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
         </>
       )}
 
+      {/* On phones the header's Report link is hidden to save space; offer it after the song instead. */}
+      <a
+        href={`/dmca?tabId=${encodeURIComponent(tabId)}&title=${encodeURIComponent(metadata.title)}`}
+        className="sm:hidden -mt-40 mb-40 min-h-[44px] inline-flex items-center text-xs text-walnut hover:text-terracotta underline decoration-dotted"
+      >
+        Report this tab (copyright / DMCA)
+      </a>
+
       <div className="fixed bottom-20 left-0 right-0 z-30 max-w-6xl mx-auto px-4 sm:px-6 pointer-events-none">
         <div className="pointer-events-auto">
           <ShortcutLegendBar
@@ -138,13 +153,17 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
         onTranspose={(delta) => setSemitones((prev) => Math.max(-11, Math.min(11, prev + delta)))}
         onResetTranspose={() => setSemitones(0)}
         onToggleColumns={() => setColumnMode((prev) => (prev === 'single' ? 'two-column' : 'single'))}
-        onChangeFontSize={(larger) => {
-          const sizes: ('sm' | 'base' | 'lg' | 'xl')[] = ['sm', 'base', 'lg', 'xl'];
-          const idx = sizes.indexOf(fontSize);
-          setFontSize(sizes[larger ? Math.min(sizes.length - 1, idx + 1) : Math.max(0, idx - 1)] ?? 'base');
-        }}
-        onToggleInstrument={() => setInstrument((prev) => (prev === 'guitar' ? 'ukulele' : 'guitar'))}
+        onChangeFontSize={changeFontSize}
+        onToggleInstrument={toggleInstrument}
         onOpenMetronome={() => setIsMetronomeOpen(true)} onOpenShortcuts={() => setIsShortcutsOpen(true)}
+        mobileMenu={
+          <MobileDockMenu
+            instrument={instrument} fontSize={fontSize}
+            isWakeLockSupported={isWakeSupported} isWakeLockActive={isWakeActive}
+            onToggleInstrument={toggleInstrument} onChangeFontSize={changeFontSize}
+            onOpenMetronome={() => setIsMetronomeOpen(true)} onToggleWakeLock={toggleWakeLock}
+          />
+        }
       />
 
       {isMetronomeOpen && (

@@ -1,7 +1,8 @@
 import React from 'react';
 import type { ParsedLine } from '../../lib/types';
 import { transposeChord } from '../../lib/music/transpose';
-import { reconstructChordLine } from '../../lib/parser/chordExtractor';
+import { ChordLyricBlock } from './ChordLyricBlock';
+import { useMonoColumns } from './useMonoColumns';
 
 interface TabRendererProps {
   lines: ParsedLine[];
@@ -25,13 +26,15 @@ export const TabRenderer: React.FC<TabRendererProps> = ({
   onChordClick
 }) => {
   const fontClass = FONT_SIZE_CLASSES[fontSize] ?? 'text-sm leading-6';
+  const [sheetRef, columns] = useMonoColumns<HTMLDivElement>(fontSize);
 
   const getContainerLayout = () => {
     return 'w-full';
   };
 
   return (
-    <div className={`tab-sheet pb-48 ${getContainerLayout()}`}>
+    <div ref={sheetRef} className={`tab-sheet pb-48 ${getContainerLayout()}`}>
+      <span data-mono-sample className={`absolute invisible ${fontClass}`} aria-hidden="true" />
       {lines.map((line, idx) => {
         if (line.type === 'section-header') {
           const rawText = line.text.replace(/^\[|\]$/g, '').trim();
@@ -51,51 +54,25 @@ export const TabRenderer: React.FC<TabRendererProps> = ({
         }
 
         if (line.type === 'chord-line') {
-          const transposedChords = line.chords.map((c) => transposeChord(c.chord, semitones));
-          let currentPos = 0;
-
+          // Pair a chord line with the lyric line directly under it so they wrap together.
+          const next = lines[idx + 1];
+          const lyric = next?.type === 'lyric-line' ? next.text : null;
+          const chords = line.chords.map((c) => ({ chord: transposeChord(c.chord, semitones), col: c.col }));
           return (
-            <div
-              key={`chord-${idx}`}
-              className={`tab-monospace font-bold text-amber-800 dark:text-amber-300 select-text ${fontClass} break-inside-avoid`}
-              aria-label={`Chords: ${transposedChords.join(', ')}`}
-            >
-              {line.chords.length > 0 ? (
-                line.chords.map((token, cIdx) => {
-                  const chordName = transposedChords[cIdx] ?? token.chord;
-                  const paddingLen = token.col > currentPos ? token.col - currentPos : currentPos > 0 ? 1 : 0;
-                  const padding = ' '.repeat(paddingLen);
-                  currentPos = (token.col > currentPos ? token.col : currentPos + paddingLen) + chordName.length;
-
-                  return (
-                    <React.Fragment key={`c-${cIdx}`}>
-                      {padding}
-                      <button
-                        type="button"
-                        aria-label={`Inspect ${chordName} chord`}
-                        onClick={() => onChordClick?.(chordName)}
-                        className="inline bg-transparent border-0 p-0 font-inherit font-bold cursor-pointer hover:underline hover:text-terracotta rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-terracotta transition-colors text-inherit"
-                      >
-                        {chordName}
-                      </button>
-                    </React.Fragment>
-                  );
-                })
-              ) : (
-                reconstructChordLine(line.chords, transposedChords)
-              )}
-            </div>
+            <ChordLyricBlock
+              key={`chord-${idx}`} chords={chords} lyric={lyric}
+              columns={columns} fontClass={fontClass} onChordClick={onChordClick}
+            />
           );
         }
 
         if (line.type === 'lyric-line') {
+          if (lines[idx - 1]?.type === 'chord-line') return null; // rendered with its chord line
           return (
-            <div
-              key={`lyric-${idx}`}
-              className={`tab-monospace text-espresso select-text ${fontClass} break-inside-avoid`}
-            >
-              {line.text}
-            </div>
+            <ChordLyricBlock
+              key={`lyric-${idx}`} chords={[]} lyric={line.text}
+              columns={columns} fontClass={fontClass}
+            />
           );
         }
 

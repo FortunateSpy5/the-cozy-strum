@@ -156,8 +156,8 @@ describe('Accessibility & UX Verification', () => {
     assert.ok(form.includes('autoComplete="off"'), 'MetadataForm inputs must have autoComplete="off"');
     assert.ok(form.includes('name="title"'), 'MetadataForm inputs must have name attribute');
 
-    const renderer = fs.readFileSync(path.resolve('src/components/player/TabRenderer.tsx'), 'utf-8');
-    assert.ok(renderer.includes('<button\n                        type="button"'), 'TabRenderer must use native button for chords');
+    const renderer = fs.readFileSync(path.resolve('src/components/player/ChordLyricBlock.tsx'), 'utf-8');
+    assert.ok(renderer.includes('<button\n              type="button"'), 'Chord rows must use native button for chords');
     assert.ok(!renderer.includes('role="button"'), 'TabRenderer must not use span role="button"');
 
     const footer = fs.readFileSync(path.resolve('src/components/common/Footer.astro'), 'utf-8');

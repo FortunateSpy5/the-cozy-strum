@@ -36,8 +36,8 @@ export const ChordStrip: React.FC<ChordStripProps> = ({
   };
 
   return (
-    <section aria-labelledby="chord-strip-title" className="my-3 sm:my-5 p-3.5 sm:p-4 rounded-2xl bg-surface border border-warm shadow-xs">
-      <div className="flex items-center justify-between mb-3">
+    <section aria-labelledby="chord-strip-title" className="my-3 sm:my-5 p-3 sm:p-4 rounded-2xl bg-surface border border-warm shadow-xs">
+      <div className="hidden sm:flex items-center justify-between mb-3">
         <h3 id="chord-strip-title" className="text-xs font-mono uppercase tracking-wider text-walnut font-bold">
           Song Chords ({instrument === 'guitar' ? '6-String Guitar' : '4-String Ukulele'})
         </h3>

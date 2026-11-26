@@ -1,6 +1,7 @@
 ---
 import { ThemeToggle } from './ThemeToggle';
 import { UserMenuIsland } from '../auth/UserMenuIsland';
+import MobileNavMenu from './MobileNavMenu.astro';
 ---
 
 <header class="w-full border-b border-warm bg-surface sticky top-0 z-40 transition-colors shadow-2xs">
@@ -41,7 +42,7 @@ import { UserMenuIsland } from '../auth/UserMenuIsland';
         </a>
         <a
           href="/explore"
-          class="min-h-[44px] inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-walnut hover:text-espresso hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors"
+          class="min-h-[44px] hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium text-walnut hover:text-espresso hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors"
         >
           Explore
         </a>
@@ -64,6 +65,8 @@ import { UserMenuIsland } from '../auth/UserMenuIsland';
       <ThemeToggle client:load />
 
       <UserMenuIsland client:idle />
+
+      <MobileNavMenu />
     </div>
   </div>
 </header>

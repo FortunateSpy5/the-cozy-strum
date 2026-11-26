@@ -48,7 +48,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
   };
 
   return (
-    <div className="mb-6 space-y-3">
+    <div className="mb-3 sm:mb-6 space-y-2 sm:space-y-3">
       {/* Top Navigation & Quick Actions */}
       <div className="flex items-center justify-between gap-2">
         <a
@@ -114,7 +114,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
       {/* Main Title Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso tracking-tight [text-wrap:balance]">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-espresso tracking-tight [text-wrap:balance]">
             {metadata.title}
           </h1>
           <p className="text-base sm:text-lg text-walnut font-medium mt-0.5">{metadata.artist}</p>
@@ -151,8 +151,8 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
       </div>
 
       {/* Technical Spec Strip */}
-      <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-walnut pt-1 border-t border-warm/60">
-        <span className="px-2 py-0.5 rounded bg-surface border border-warm">Tuning: {metadata.tuning}</span>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 text-[11px] sm:text-xs font-mono text-walnut pt-1 border-t border-warm/60">
+        <span className="px-2 py-0.5 rounded bg-surface border border-warm"><span className="hidden sm:inline">Tuning: </span>{metadata.tuning}</span>
         {metadata.capo > 0 && (
           <span className="px-2 py-0.5 rounded bg-surface border border-warm font-semibold text-terracotta">
             Capo: Fret {metadata.capo}
@@ -171,7 +171,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
         )}
         <a
           href={`/dmca?tabId=${encodeURIComponent(editSlug)}&title=${encodeURIComponent(metadata.title)}`}
-          className="ml-auto min-h-[44px] inline-flex items-center px-2.5 py-1 text-xs text-walnut hover:text-terracotta underline decoration-dotted transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+          className="ml-auto min-h-[44px] hidden sm:inline-flex items-center px-2.5 py-1 text-xs text-walnut hover:text-terracotta underline decoration-dotted transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           title="Report copyright infringement or request DMCA removal"
           aria-label={`Report copyright infringement or request DMCA removal for ${metadata.title}`}
         >

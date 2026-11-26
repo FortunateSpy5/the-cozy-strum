@@ -1,0 +1,45 @@
+---
+// Zero-JS phone navigation: a native <details> disclosure, shown below the `sm` breakpoint.
+const links = [
+  { href: '/', label: 'Practice Desk' },
+  { href: '/explore', label: 'Song Directory' },
+  { href: '/setlists', label: 'Setlists' },
+  { href: '/import', label: 'Quick Paste' },
+  { href: '/submit', label: 'Submit a Tab' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<details class="mobile-nav sm:hidden relative">
+  <summary
+    class="list-none min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-warm bg-canvas text-espresso cursor-pointer hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+    aria-label="Open navigation menu"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-5 h-5" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </summary>
+  <nav
+    aria-label="Mobile Navigation"
+    class="absolute right-0 top-full mt-2 w-56 p-1.5 rounded-2xl bg-surface border border-warm shadow-xl z-50 flex flex-col"
+  >
+    {links.map((link) => {
+      const active = path === link.href;
+      return (
+        <a
+          href={link.href}
+          aria-current={active ? 'page' : undefined}
+          class={`min-h-[44px] flex items-center px-3 rounded-xl text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+            active ? 'bg-canvas text-terracotta' : 'text-espresso hover:bg-canvas'
+          }`}
+        >
+          {link.label}
+        </a>
+      );
+    })}
+  </nav>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+</style>
