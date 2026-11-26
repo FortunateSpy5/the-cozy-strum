@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Database, RefreshCw, Sparkles, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { Database, RefreshCw, Check, AlertCircle, Loader2 } from 'lucide-react';
 import { rebuildCatalogIndex } from '../../lib/firebase/adminService';
-import { seedInitialTabs, CATALOG_CACHE_KEY } from '../../lib/firebase/tabsService';
+import { CATALOG_CACHE_KEY } from '../../lib/firebase/tabsService';
+import { DIRECTORY_CACHE_KEY } from '../../lib/firebase/songDirectoryService';
 
 export function CatalogManagerPanel(): React.JSX.Element {
   const [isRebuilding, setIsRebuilding] = useState(false);
-  const [isSeeding, setIsSeeding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   const handleRebuild = async () => {
@@ -22,24 +22,11 @@ export function CatalogManagerPanel(): React.JSX.Element {
     }
   };
 
-  const handleSeed = async () => {
-    try {
-      setIsSeeding(true);
-      setMessage(null);
-      await seedInitialTabs();
-      setMessage('Sample songs seeded to Firestore and catalog index updated!');
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to seed sample songs.';
-      setMessage(`Error: ${msg}`);
-    } finally {
-      setIsSeeding(false);
-    }
-  };
-
   const handleClearLocalCache = () => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem(CATALOG_CACHE_KEY);
-      setMessage('Local catalog cache evicted. Next visit will fetch fresh catalog.');
+      localStorage.removeItem(DIRECTORY_CACHE_KEY);
+      setMessage('Local catalog and directory caches evicted. Next visit will fetch fresh data.');
     }
   };
 
@@ -74,7 +61,7 @@ export function CatalogManagerPanel(): React.JSX.Element {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <button
             type="button"
             disabled={isRebuilding}
@@ -91,20 +78,6 @@ export function CatalogManagerPanel(): React.JSX.Element {
 
           <button
             type="button"
-            disabled={isSeeding}
-            aria-busy={isSeeding}
-            onClick={handleSeed}
-            className="min-h-[44px] p-4 rounded-xl bg-surface border border-warm hover:border-terracotta transition-colors flex flex-col items-start gap-1 cursor-pointer disabled:opacity-50 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-          >
-            <div className="flex items-center gap-1.5 text-xs font-bold text-espresso">
-              {isSeeding ? <Loader2 className="w-3.5 h-3.5 animate-spin text-amber" /> : <Sparkles className="w-3.5 h-3.5 text-amber" />}
-              <span>Seed Sample Songs</span>
-            </div>
-            <span className="text-[11px] text-walnut">Populates 3 core tabs if database was cleared</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleClearLocalCache}
             className="min-h-[44px] p-4 rounded-xl bg-surface border border-warm hover:border-terracotta transition-colors flex flex-col items-start gap-1 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           >
@@ -112,7 +85,7 @@ export function CatalogManagerPanel(): React.JSX.Element {
               <Database className="w-3.5 h-3.5 text-walnut" />
               <span>Clear Local Cache</span>
             </div>
-            <span className="text-[11px] text-walnut">Clears browser 15-min TTL catalog memory</span>
+            <span className="text-[11px] text-walnut">Clears this browser's cached catalog and song directory</span>
           </button>
         </div>
       </div>

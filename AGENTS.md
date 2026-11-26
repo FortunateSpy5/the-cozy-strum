@@ -1,107 +1,145 @@
 # AGENTS.md: The Cozy Strum Agent Constitution
 
-Welcome to **The Cozy Strum** codebase. This document establishes the architectural principles, code standards, and agent guidelines for developing and maintaining this project.
+The single source of instructions for AI coding agents (Claude Code, Gemini, Codex, Cursor, …) working in this repository. `CLAUDE.md` imports this file. Edit here, not there.
 
-## 1. Project Mission & Cozy Ecosystem Alignment
+## 1. Mission & Cozy Ecosystem
 
-**The Cozy Strum** is a personal, ad-free, 100% static guitar and ukulele chord & ASCII tablature sanctuary inspired by `tabs.ultimate-guitar.com`. It is part of the "Cozy" web suite:
-- **The Cozy Skillet**: [FortunateSpy5/the-cozy-skillet](https://github.com/FortunateSpy5/the-cozy-skillet) — distraction-free culinary recipe collection.
-- **The Cozy Cart**: [FortunateSpy5/the-cozy-cart](https://github.com/FortunateSpy5/the-cozy-cart) — intentional grocery planning and mindful pantry tracking.
-- **The Cozy Strum**: [FortunateSpy5/the-cozy-strum](https://github.com/FortunateSpy5/the-cozy-strum) — warm, distraction-free practice environment for string players.
+**The Cozy Strum** is a personal, ad-free guitar and ukulele chord & ASCII tablature sanctuary. It is part of the "Cozy" web suite:
+- **The Cozy Skillet**: [FortunateSpy5/the-cozy-skillet](https://github.com/FortunateSpy5/the-cozy-skillet), a distraction-free recipe collection.
+- **The Cozy Cart**: [FortunateSpy5/the-cozy-cart](https://github.com/FortunateSpy5/the-cozy-cart), mindful grocery planning.
+- **The Cozy Strum**: [FortunateSpy5/the-cozy-strum](https://github.com/FortunateSpy5/the-cozy-strum), a practice environment for string players.
 
 ### Core Philosophy
-1. **Zero Distraction Practice**: No paywalls, no popups, no auto-playing video ads, no subscription banners.
-2. **Instant Static Performance**: 100% static pre-rendered HTML via Astro 5, hydrated only where interactivity is required.
-3. **Parchment & Campfire Aesthetic**: Warm tones, editorial serif headers, clean sans-serif UI, and rock-solid monospace tab alignment.
-4. **Git-Backed Core + LocalStorage Agility**: Built-in tabs live in Git Markdown collections; quick pastes live in `localStorage` with 1-click Markdown export.
+1. **Zero distraction practice**: no paywalls, popups, auto-playing ads, subscription banners, or telemetry.
+2. **Static shell, near-zero reads**: Astro pre-renders a static shell. Song data comes from Cloud Firestore, and Firestore reads are treated as a scarce budget (Spark free tier).
+3. **Parchment & campfire aesthetic**: warm tones, serif headings, sans-serif UI, rock-solid monospace tab alignment.
+4. **Cloud catalog + local agility**: the approved catalog lives in Firestore. Only song *lists* (titles and summaries) ship in the bundle as offline fallbacks, never song content. Quick pastes live in `localStorage` with JSON/ZIP/Markdown export.
 
 ---
 
-## 2. Tech Stack & Directory Blueprint
+## 2. Commands
+
+```bash
+npm run dev        # Astro dev server at http://localhost:4321
+npm run build      # astro check (must be 0 errors) && astro build -> dist/
+npm run preview    # serve the static build
+npm test           # tsx --test tests/**/*.test.ts (Node built-in runner)
+npx tsx --test tests/music_tab_audit.test.ts                                   # one file
+npx tsx --test --test-name-pattern="transposes C" tests/music_tab_audit.test.ts # one test
+```
+
+There is no separate lint step. `astro check` inside `npm run build` is the type gate. Run `npm test` and `npm run build` before you call work done.
+
+Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gitignored, so never commit it.
+- `npx tsx scripts/seed_firestore.ts` writes `src/lib/firebase/catalogSeedData.json` to `tabs/*` and rebuilds `meta/catalog_index` and `meta/song_directory` (from `songDirectoryFallback.json`).
+- `npx tsx scripts/verify_firestore.ts` checks what is live.
+
+`tools/chord-sync/` is a standalone offline Python CLI (LRCLIB synced lyrics + local audio chord detection → ASCII tabs, with an optional Firestore upload). It is not part of the web build. See its README.
+
+---
+
+## 3. Tech Stack
 
 | Layer | Technology |
 |---|---|
-| **Framework** | Astro 5.x (`output: 'static'`, Strict Mode) |
-| **Interactive Islands** | React 19 (`@astrojs/react`) |
-| **Styling** | Tailwind CSS v4 / v3 with CSS custom properties |
-| **Icons** | `lucide-react` |
-| **Typography** | `Fraunces` / `Playfair Display` (Headings), `Plus Jakarta Sans` / `Inter` (UI), `JetBrains Mono` (Tabs) |
-| **Deployment** | Netlify Static Hosting (`netlify.toml`) |
-
-### Directory Structure
-```
-the-cozy-strum/
-├── .agents/
-│   ├── config.json
-│   └── skills/
-│       ├── ascii-chord-tab-engine/SKILL.md
-│       ├── fretboard-chord-diagrams/SKILL.md
-│       └── cozy-strum-brand/SKILL.md
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DESIGN_SPEC.md
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── content/
-│   │   ├── config.ts
-│   │   └── tabs/                  # Markdown files with Zod frontmatter
-│   ├── components/
-│   │   ├── common/                # Header, Footer, ThemeToggle, Badge
-│   │   ├── library/               # SongCard, SearchFilterBar, SetlistGrid
-│   │   ├── player/                # TabViewer, ChordStrip, StickyPracticeDock, Metronome
-│   │   └── import/                # SplitPreview, MetadataForm, ExportActions
-│   ├── lib/
-│   │   ├── music/                 # Pure music theory: chordParser, transpose, chordVoicings
-│   │   ├── parser/                # ASCII tab parser, line classifier, tokenizers
-│   │   └── storage/               # typed localStorage wrappers, setlists, exportMd
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   ├── pages/
-│   │   ├── index.astro            # Library & Setlist Dashboard
-│   │   ├── import.astro           # Quick Paste Studio
-│   │   └── tabs/[...slug].astro   # Interactive Song Player
-│   └── styles/
-│       └── global.css
-├── AGENTS.md
-├── astro.config.mjs
-├── package.json
-├── tsconfig.json
-└── netlify.toml
-```
+| Framework | Astro 5 (`output: 'static'`, strict TS) |
+| Islands | React 19 (`@astrojs/react`) |
+| Backend | Firebase JS SDK: Firestore (IndexedDB persistent cache) + Google Auth |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) with CSS custom properties in `src/styles/global.css` |
+| Icons | `lucide-react` |
+| Typography | Fraunces (headings), Plus Jakarta Sans (UI), JetBrains Mono (tabs) |
+| Tests | Node `node:test` + `node:assert/strict` via `tsx` |
+| Deployment | Netlify static hosting (`netlify.toml`; `public/_redirects` mirrors the redirects) |
 
 ---
 
-## 3. Strict Coding Rules for Gemini Flash & AI Agents
+## 4. Architecture
 
-### Rule 1: The 200-Line Modularity Limit
-- **Every single source file MUST remain under 200 lines of code.**
-- If a component or module grows past 180 lines, immediately decompose it into single-responsibility subcomponents or helper utilities.
-- For example, `TabPlayerIsland.tsx` coordinates state, but delegates rendering to `SongHeader.tsx`, `ChordStrip.tsx`, `TabContent.tsx`, and `StickyPracticeDock.tsx`.
+**Pages are thin.** Each `src/pages/*.astro` file is a `BaseLayout` wrapper that mounts one `*Island.tsx` with `client:load`. The only exception is `UserMenuIsland`, which loads in the Header with `client:idle`.
 
-### Rule 2: Zero `any` & Strict Types
-- Never use `any`, `unknown` without assertion, or `as unknown as T`.
-- All data structures (ChordTokens, LineNodes, SectionBlocks, FretPositions, SongMetadata) must have explicit, exported TypeScript interfaces in `src/lib/`.
+| Route | Island | Purpose |
+|---|---|---|
+| `/` | `home/PracticeDeskIsland` | Search, recently played, hub cards (0 Firestore reads on mount) |
+| `/explore` | `explore/ExploreDirectoryIsland` | Full song directory with filters and pagination |
+| `/tab?id=…` | `player/CloudTabLoaderIsland` → `TabPlayerIsland` | Cloud song player. Netlify rewrites `/tabs/*` here. |
+| `/player?slug=…` | `player/CustomTabLoaderIsland` → `TabPlayerIsland` | Player for tabs saved in `localStorage` |
+| `/import` | `import/TabImporterIsland` | Quick Paste Studio with backup/restore |
+| `/submit` | `submit/SongSubmissionIsland` | Community submission with LRCLIB lyrics lookup |
+| `/setlists` | `setlists/SetlistsManagerIsland` | Setlists |
+| `/admin`, `/dmca` | `admin/AdminDashboardIsland`, `dmca/DmcaFormIsland` | Moderation, catalog index rebuild, DMCA queue |
 
-### Rule 3: Pure Music-Theory & Parser Isolation
-- Keep all parsing and transposition logic in `src/lib/music/` and `src/lib/parser/` as pure, deterministic functions:
-  ```ts
-  // Pure function: deterministic input -> deterministic output
-  export function transposeChord(chord: string, semitones: number): string;
-  export function parseSongText(rawText: string): SongAst;
-  ```
-- Pure functions must never touch the DOM, window, or localStorage. This enables zero-regression unit testing.
+**Near-zero-read data tiers.** These are the core design constraint (details in `docs/ARCHITECTURE.md` and `docs/ZERO_READ_UX_PLAN.md`):
+- `meta/song_directory` is one compact document (short keys `i,t,a,ins,d,f,u`) used for search and `/explore`. `songDirectoryService.ts` caches it in `localStorage` (`cozy_strum_dir_v1`, 24h TTL) and falls back to the bundled `songDirectoryFallback.json`. It loads only when the user focuses search or opens `/explore`.
+- `meta/catalog_index` is a richer summary map (`tabsService.ts`, `cozy_strum_catalog_cache`, 15-minute TTL), with the bundled `catalogSummaryData.json` as fallback.
+- `tabs/{id}` holds full content. `getTabById` trusts `getDocFromCache` only when the catalog vouches for the tab (passes `expectedUpdatedAt`) and the cached copy is fresh. Otherwise it reads from the server. There is deliberately **no bundled content fallback**, so DMCA takedowns and visibility rules always apply. Never import `catalogSeedData.json` from `src/` (a test enforces this).
+- Player preferences (capo, transpose, scroll speed) are written to `users/{uid}` with a debounce.
+- New features must not add per-page-view collection queries. Read from these tiers or from `localStorage`.
+- `catalogSeedData.json` (full content) is read only by `scripts/seed_firestore.ts` and tests. `catalogSummaryData.json` and `songDirectoryFallback.json` are the client's offline list fallbacks. Keep all three consistent when you add songs.
+- Moderation keeps the indexes in sync. `approveSubmission` (`adminService.ts`) upserts into `meta/catalog_index` and `meta/song_directory`. A DMCA `approved_removed` resolution (`dmcaService.ts`) marks the tab `removed_dmca` and drops it from both. The directory helpers are in `directorySync.ts`.
 
-### Rule 4: Strict Hydration Boundaries
-- Keep Astro pages static. Only hydrate interactive components using `client:load` or `client:idle` when user state is involved:
-  - `TabPlayerIsland`: `client:load` (Needs immediate playback controls, auto-scroll, transpose)
-  - `TabImporterIsland`: `client:load` (Live split-screen parser)
-  - `LibraryIsland`: `client:load` (Reads and merges browser `localStorage` tabs with build-time content)
-- Keep Layouts, Header, Footer, and static markdown wrappers as pure `.astro` zero-JS components.
+**Collections and security.** The collections are `users`, `tabs`, `setlists`, `dmca_requests`, and `meta/*`. Tab lifecycle: `tabs.status` is `draft | pending_review | approved | rejected | removed_dmca`, and `visibility` is `private | public`. `firestore.rules` is the real authorization layer, because client-side gating (`AdminAuthGate`) is only UX. Admin = `users/{uid}.role == 'admin'`, which can be bootstrapped only for the allow-listed emails in the rules and in `PUBLIC_SUPERADMIN_EMAIL`. Any new collection or field needs a rule change.
 
-### Rule 5: Scope Boundaries
-- Support **Chords over Lyrics**, **ChordPro** `[Am]`, and **ASCII Monospace Fingerpicking Tabs** (`e|---B|---G|---`).
-- **DO NOT** import heavy binary Guitar Pro parsers (`.gp3`, `.gp5`, alphatab, soundfonts). All tablatures are pure text/ASCII and lightweight SVG chord diagrams.
+**Pure rendering pipeline.** Raw text goes through these stages:
+1. `parser/classifier.ts` (`classifyLine`: section header, chord line, ASCII tab line, or lyric)
+2. `parser/chordExtractor.ts` (chord tokens with column positions; `reconstructChordLine` re-pads after transposing)
+3. `parser/songParser.ts` (`parseSongText` → `SongAst`)
 
-### Rule 6: Monospace Tab Safety
-- All ASCII tab blocks and chord lines must be rendered within `font-mono whitespace-pre` containers with `font-variant-ligatures: none` to guarantee absolute alignment between chords, lyrics, and fret numbers across all platforms.
+The music code lives in `src/lib/music/`:
+- `transpose.ts`: semitone shifts, enharmonics, slash chords, capo math
+- `capoOptimizer.ts`: suggests a capo position
+- `chordVoicings.ts`: builds guitar/ukulele voicings from `chords/*Data.json`, with `chords/movableShapes.ts` (CAGED) and `chords/slashChords.ts` filling gaps
+
+`ChordDiagramSvg.tsx` renders the diagrams.
+
+**Player.** `TabPlayerIsland` composes these hooks:
+- `useAutoScroller` (requestAnimationFrame with subpixel accumulation)
+- `usePlayerShortcuts`
+- `useWakeLock`
+- `usePerSongPracticeMemory`
+
+The metronome uses Web Audio (`lib/music/audioMetronome.ts`).
+
+**Directory map.** `src/components/<feature>/` holds UI. `src/lib/{music,parser}/` holds pure logic. `src/lib/firebase/` has one `*Service.ts` per collection, plus `config.ts`, `auth.ts`, and `types.ts`. `src/lib/storage/` wraps `localStorage` and handles export (backup JSON, ZIP, Markdown). `src/lib/lyrics/lrclibService.ts` is the LRCLIB client. Shared types live in `src/lib/types.ts` and `src/lib/firebase/types.ts`.
+
+---
+
+## 5. Strict Coding Rules
+
+### Rule 1: The 200-line limit
+- Every source file in `src/` must stay under 200 lines. Once a file passes about 180 lines, split it into single-responsibility subcomponents, hooks (`use*.ts`), or helpers. `TabPlayerIsland.tsx` is the model: it coordinates state and delegates to `SongHeader`, `ChordStrip`, `TabRenderer`, `StickyPracticeDock`, and hooks.
+- Tests enforce this for some files.
+
+### Rule 2: Zero `any` and strict types
+- Never use `any`, unasserted `unknown`, or `as unknown as T`.
+- Data structures (ChordToken, ParsedLine, SongAst, ChordVoicing, CloudTab, TabSummary, CompactSongEntry, …) get explicit exported interfaces in `src/lib/`.
+
+### Rule 3: Pure music-theory and parser isolation
+- `src/lib/music/` and `src/lib/parser/` contain only pure, deterministic functions. They never touch the DOM, `window`, `localStorage`, or Firebase.
+- Every change there needs a test in `tests/`.
+
+### Rule 4: Strict hydration boundaries
+- Pages, `BaseLayout`, `Header`, and `Footer` stay zero-JS `.astro` files. Interactivity belongs in React islands, mounted with `client:load`, or with `client:idle` for anything not needed at first paint.
+- Keep Firebase out of islands that do not need it. Load heavy data (such as `catalogSeedData.json`) with dynamic `import()` only.
+
+### Rule 5: Scope boundaries
+- The app supports chords over lyrics, ChordPro `[Am]`, and ASCII monospace tabs (`e|---0---|`).
+- Do not add Guitar Pro or other binary parsers (`.gp3`, `.gp5`, alphatab, soundfonts). Tabs are text, and chord diagrams are generated SVG.
+
+### Rule 6: Monospace tab safety
+- ASCII tab and chord lines render inside `font-mono whitespace-pre` containers with `font-variant-ligatures: none`, so chords, lyrics, and fret numbers stay aligned.
+
+### Rule 7: Tests and imports
+- Tests are `node:test` suites in `tests/*.test.ts` that import from `src/` with relative paths. Use relative imports everywhere, because the `@/*` tsconfig alias is not wired into the test runner.
+
+### Rule 8: Secrets
+- `.env`, `serviceAccountKey.json`, and any `*.pem` or `*.key` file stay gitignored. Only `PUBLIC_*` Firebase web config may appear in client code or `netlify.toml`.
+
+---
+
+## 6. Agent Skills
+
+Project skills live in `.agents/skills/` (listed in `.agents/config.json`). Load the relevant one before working in its area:
+- `cozy-strum-brand`: palette, typography, and tone (also see `docs/DESIGN_SPEC.md`)
+- `ascii-chord-tab-engine`: parser, classifier, and transposition rules
+- `fretboard-chord-diagrams`: SVG chord diagram geometry
+- `frontend-design`, `web-design-guidelines`, `vercel-react-best-practices`: general UI and React guidance

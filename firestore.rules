@@ -10,6 +10,16 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
     
+    // Shape checks shared by tab create/update (authors only; admins bypass)
+    function validTabShape(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.artist is string && data.artist.size() <= 200
+        && data.content is string && data.content.size() <= 65536
+        && data.visibility in ['private', 'public']
+        && data.instrument in ['guitar', 'ukulele']
+        && data.difficulty in ['Beginner', 'Intermediate', 'Advanced'];
+    }
+
     function isAdmin() {
       return isSignedIn() && 
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
@@ -49,17 +59,15 @@ service cloud.firestore {
                     && request.resource.data.status in ['draft', 'pending_review']
                     && request.resource.data.favoritesCount == 0
                     && request.resource.data.viewsCount == 0
-                    && request.resource.data.title is string && request.resource.data.title.size() <= 200
-                    && request.resource.data.artist is string && request.resource.data.artist.size() <= 200
-                    && request.resource.data.content is string && request.resource.data.content.size() <= 65536;
+                    && validTabShape(request.resource.data);
       allow update: if (isSignedIn() && resource.data.authorUid == request.auth.uid 
                         && resource.data.status != 'approved'
                         && resource.data.status != 'removed_dmca'
                         && request.resource.data.authorUid == resource.data.authorUid
                         && request.resource.data.status in ['draft', 'pending_review']
-                        && request.resource.data.title is string && request.resource.data.title.size() <= 200
-                        && request.resource.data.artist is string && request.resource.data.artist.size() <= 200
-                        && request.resource.data.content is string && request.resource.data.content.size() <= 65536)
+                        && request.resource.data.favoritesCount == resource.data.favoritesCount
+                        && request.resource.data.viewsCount == resource.data.viewsCount
+                        && validTabShape(request.resource.data))
                     || isAdmin();
       allow delete: if (isSignedIn() && resource.data.authorUid == request.auth.uid 
                         && resource.data.status != 'approved'

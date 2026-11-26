@@ -13,6 +13,7 @@ import {
 import { getFirebaseDb } from './config';
 import type { CloudTab, TabSummary, CatalogIndexDoc, SongCategory } from './types';
 import { CATALOG_CACHE_KEY } from './tabsService';
+import { syncDirectoryEntry, toCompactEntry } from './directorySync';
 
 export async function getPendingSubmissions(): Promise<CloudTab[]> {
   const db = getFirebaseDb();
@@ -70,9 +71,9 @@ export async function approveSubmission(tab: CloudTab): Promise<void> {
     ...(tab.timeSignature ? { timeSignature: tab.timeSignature } : {}),
   };
 
-  await runTransaction(db, async (txn) => {
+  const approved = await runTransaction(db, async (txn) => {
     const tabSnap = await txn.get(tabRef);
-    if (!tabSnap.exists()) return;
+    if (!tabSnap.exists()) return false;
     const tabData = tabSnap.data() as CloudTab;
     if (tabData.status === 'removed_dmca') {
       throw new Error('Cannot approve a tab that has been removed for DMCA compliance.');
@@ -98,11 +99,14 @@ export async function approveSubmission(tab: CloudTab): Promise<void> {
       items,
       categoryCounts,
     });
+    return true;
   });
 
   if (typeof window !== 'undefined') {
     localStorage.removeItem(CATALOG_CACHE_KEY);
   }
+
+  if (approved) await syncDirectoryEntry(db, tab.id, toCompactEntry(tab, now), now);
 }
 
 export async function rejectSubmission(tabId: string, reason?: string): Promise<void> {

@@ -13,6 +13,7 @@ import type { User } from 'firebase/auth';
 import { getFirebaseDb } from './config';
 import type { DmcaRequest, DmcaStatus, CatalogIndexDoc, SongCategory } from './types';
 import { CATALOG_CACHE_KEY } from './tabsService';
+import { syncDirectoryEntry } from './directorySync';
 
 export interface DmcaSubmissionInput {
   tabId: string;
@@ -105,6 +106,13 @@ export async function resolveDmcaRequest(
       status: 'removed_dmca',
       updatedAt: now,
     });
+
+    // Drop the takedown from the search directory too (best effort; the tab itself is already unreadable)
+    try {
+      await syncDirectoryEntry(db, tabId, null, now);
+    } catch (err) {
+      console.warn('[The Cozy Strum] Failed to remove tab from song directory:', err);
+    }
 
     // Remove tab from public catalog index and recalculate counts
     const indexRef = doc(db, 'meta', 'catalog_index');

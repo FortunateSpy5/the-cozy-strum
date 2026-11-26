@@ -2,7 +2,6 @@ import {
   doc,
   getDoc,
   getDocFromCache,
-  writeBatch,
 } from 'firebase/firestore';
 import { getFirebaseDb } from './config';
 import type { CloudTab, CatalogIndexDoc, TabSummary, SongCategory } from './types';
@@ -14,33 +13,6 @@ const TTL_MS = 15 * 60 * 1000; // 15 minutes
 interface CachedCatalog {
   timestamp: number;
   data: CatalogIndexDoc;
-}
-
-export function buildCatalogFromTabs(tabs: CloudTab[]): CatalogIndexDoc {
-  const items: Record<string, TabSummary> = {};
-  const categoryCounts: Partial<Record<SongCategory, number>> = {};
-
-  for (const tab of tabs) {
-    items[tab.id] = {
-      id: tab.id, slug: tab.slug, title: tab.title, artist: tab.artist,
-      album: tab.album, releaseYear: tab.releaseYear, category: tab.category,
-      categories: tab.categories, instrument: tab.instrument, tuning: tab.tuning,
-      capo: tab.capo, bpm: tab.bpm, key: tab.key, timeSignature: tab.timeSignature,
-      difficulty: tab.difficulty, isFingerstyle: tab.isFingerstyle,
-      chordsUsed: tab.chordsUsed, updatedAt: tab.updatedAt,
-    };
-
-    for (const cat of tab.categories) {
-      categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
-    }
-  }
-
-  return {
-    lastUpdated: new Date().toISOString(),
-    totalCount: tabs.length,
-    items,
-    categoryCounts,
-  };
 }
 
 export function createFallbackCatalogIndex(): CatalogIndexDoc {
@@ -123,64 +95,36 @@ export async function getTabById(tabId: string, expectedUpdatedAt?: string): Pro
   if (db) {
     const tabRef = doc(db, 'tabs', tabId);
 
-    // 1. Try cache-first to achieve 0 reads
-    try {
-      const cachedSnap = await getDocFromCache(tabRef);
-      if (cachedSnap.exists()) {
-        const cachedTab = cachedSnap.data() as CloudTab;
-        if (!expectedUpdatedAt || cachedTab.updatedAt >= expectedUpdatedAt) {
-          return cachedTab;
+    // 1. Cache-first (0 reads), but only when the catalog vouches for this tab.
+    // Without a catalog entry the tab may have been taken down (DMCA) since it was
+    // cached, so the server (and firestore.rules) must decide.
+    if (expectedUpdatedAt) {
+      try {
+        const cachedSnap = await getDocFromCache(tabRef);
+        if (cachedSnap.exists()) {
+          const cachedTab = cachedSnap.data() as CloudTab;
+          if (cachedTab.status !== 'removed_dmca' && cachedTab.updatedAt >= expectedUpdatedAt) {
+            return cachedTab;
+          }
         }
+      } catch {
+        // Cache miss is normal on first visit
       }
-    } catch {
-      // Cache miss is normal on first visit
     }
 
     // 2. Fetch from server if not cached or cache is stale
     try {
       const serverSnap = await getDoc(tabRef);
       if (serverSnap.exists()) {
-        return serverSnap.data() as CloudTab;
+        const serverTab = serverSnap.data() as CloudTab;
+        return serverTab.status === 'removed_dmca' ? null : serverTab;
       }
     } catch (err) {
       console.warn('[The Cozy Strum] Error loading tab from server:', err);
     }
   }
 
-  // 3. Fallback to complete catalog seed dynamically
-  try {
-    const { loadCompleteCatalogSeed } = await import('./completeCatalogLoader');
-    const allTabs = await loadCompleteCatalogSeed();
-    return allTabs.find((t) => t.id === tabId || t.slug === tabId) ?? null;
-  } catch (err) {
-    console.error('[The Cozy Strum] Error loading fallback tab:', err);
-    return null;
-  }
-}
-
-export async function seedInitialTabs(): Promise<CatalogIndexDoc> {
-  const db = getFirebaseDb();
-  const { loadCompleteCatalogSeed } = await import('./completeCatalogLoader');
-  const allTabs = await loadCompleteCatalogSeed();
-  const catalog = buildCatalogFromTabs(allTabs);
-
-  if (!db) {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: catalog }));
-    }
-    return catalog;
-  }
-
-  const batch = writeBatch(db);
-  for (const tab of allTabs) {
-    batch.set(doc(db, 'tabs', tab.id), tab);
-  }
-  batch.set(doc(db, 'meta', 'catalog_index'), catalog);
-  await batch.commit();
-
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: catalog }));
-  }
-
-  return catalog;
+  // No bundled full-content fallback: song content is served only by Firestore,
+  // so takedowns and visibility rules always apply.
+  return null;
 }

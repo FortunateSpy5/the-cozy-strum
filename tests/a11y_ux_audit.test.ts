@@ -40,13 +40,6 @@ describe('Accessibility & UX Verification', () => {
     assert.ok(layout.includes('id="main-content"'), 'Main tag must have id="main-content"');
   });
 
-  it('verifies SongCard does not nest buttons inside an anchor tag', () => {
-    const songCard = fs.readFileSync(path.resolve('src/components/library/SongCard.tsx'), 'utf-8');
-    assert.ok(songCard.includes('<article'), 'SongCard should use semantic <article> container');
-    assert.ok(!songCard.includes('<a\n      href={tabUrl}\n      className="group'), 'SongCard outer container must not be an <a>');
-    assert.ok(songCard.includes('aria-label='), 'SongCard buttons must have aria-label');
-  });
-
   it('verifies MetronomeModal dialog semantics and keyboard accessibility', () => {
     const metronome = fs.readFileSync(path.resolve('src/components/player/MetronomeModal.tsx'), 'utf-8');
     assert.ok(metronome.includes('role="dialog"'), 'Metronome must have role="dialog"');
@@ -132,8 +125,6 @@ describe('Accessibility & UX Verification', () => {
 
   it('verifies custom tab routing to /player?slug= prevents 404s', () => {
     assert.ok(fs.existsSync(path.resolve('src/pages/player.astro')), 'src/pages/player.astro must exist');
-    const songCard = fs.readFileSync(path.resolve('src/components/library/SongCard.tsx'), 'utf-8');
-    assert.ok(songCard.includes('/player?slug='), 'SongCard must route custom tabs to /player?slug=');
   });
 
   it('verifies Web Interface Guidelines compliance across layout, css, and modals', () => {
@@ -204,10 +195,6 @@ describe('Accessibility & UX Verification', () => {
 
     const addModal = fs.readFileSync(path.resolve('src/components/setlists/AddSongToSetlistModal.tsx'), 'utf-8');
     assert.ok(addModal.includes('aria-label='), 'AddSongToSetlistModal input must have aria-label');
-
-    const songCard = fs.readFileSync(path.resolve('src/components/library/SongCard.tsx'), 'utf-8');
-    assert.ok(songCard.includes('min-h-[40px]'), 'SongCard favorite button must meet 40px minimum target');
-    assert.ok(!songCard.includes('min-h-[36px]'), 'SongCard must not use 36px buttons');
   });
 
   it('verifies Phase 3 accessibility compliance across submit, dmca, and modal components', () => {

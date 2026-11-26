@@ -13,7 +13,7 @@ Part of the **Cozy Web Suite**:
 ## ✨ Features
 
 - **Zero Distractions**: No subscription banners, no popups, no auto-playing video ads, no telemetry.
-- **100% Static Pre-rendering & Cloud Firestore Agility**: Powered by Astro 5 with static output (`output: 'static'`) deployed on Netlify, paired with Firebase v11 for near-zero-read persistent cloud library, personal favorites, custom setlists, and 243+ pre-rendered acoustic songs.
+- **100% Static Pre-rendering & Cloud Firestore Agility**: Powered by Astro 5 with static output (`output: 'static'`) deployed on Netlify, paired with Cloud Firestore for near-zero-read persistent cloud library, personal favorites, custom setlists, and 243+ pre-rendered acoustic songs.
 - **Google Auth & Personal Practice Ecosystem**: 1-click Google Sign-In with per-song memory (remembers user's custom Capo, Transposition offset, and Auto-scroll speed), custom setlist builder, and personal vault.
 - **Community Submission Studio (`/submit`)**: Submit guitar & ukulele tabs with 1-click **LRCLIB open-source synced lyrics** auto-fetch, live split-screen preview, and syntax validation.
 - **Admin Moderation & DMCA Portal (`/admin` & `/dmca`)**: Role-based admin console for approving community submissions and processing DMCA copyright takedown requests with full legal compliance.
@@ -58,11 +58,11 @@ Part of the **Cozy Web Suite**:
 
 ## 📐 Modularity & Code Quality Rules
 
-The codebase follows the strict guidelines set in [`AGENTS.md`](./AGENTS.md):
-- **The 200-Line Limit**: Every single source file in `src/` is strictly under 200 lines of code (highest file is 192 lines).
+The codebase follows the strict guidelines set in [`AGENTS.md`](./AGENTS.md) (also loaded by Claude Code via `CLAUDE.md`):
+- **The 200-Line Limit**: Every single source file in `src/` is strictly under 200 lines of code .
 - **Zero `any` & Strict Types**: Fully typed with strict TypeScript and Astro check.
 - **Pure Music-Theory Isolation**: Transposition, chord parsing, and voicing lookups in `src/lib/` are pure, deterministic functions with 100% automated test coverage.
-- **Comprehensive Test Suite**: 89 automated unit, music theory, accessibility, and Web Interface Guidelines tests across 16 test suites.
+- **Comprehensive Test Suite**: automated unit, music theory, accessibility, and Web Interface Guidelines tests (`npm test`).
 
 ---
 
