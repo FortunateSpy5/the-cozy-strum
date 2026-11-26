@@ -82,7 +82,7 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
       <SongHeader
         metadata={metadata} currentKey={currentKey} transposedSemitones={semitones}
         rawTabContent={rawTabContent} isFavorited={isFavorited} isSavingPrefs={isSavingPrefs}
-        onToggleFavorite={toggleFavorite}
+        onToggleFavorite={toggleFavorite} onOpenMetronome={() => setIsMetronomeOpen(true)}
       />
 
       {isSideBySide ? (
@@ -169,6 +169,7 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
       {isMetronomeOpen && (
         <MetronomeModal
           initialBpm={metadata.bpm ?? 100} strummingPattern={metadata.strummingPattern}
+          timeSignature={metadata.timeSignature}
           onClose={() => setIsMetronomeOpen(false)}
         />
       )}

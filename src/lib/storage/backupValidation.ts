@@ -1,4 +1,5 @@
 import type { UserTab, Setlist, UserPreferences, Instrument, Difficulty } from '../types';
+import { canonicalStrumPattern, MAX_STORED_LENGTH } from '../music/strumPattern';
 
 export interface BackupPayload {
   app: 'the-cozy-strum';
@@ -17,6 +18,12 @@ const VALID_INSTRUMENTS = new Set(['guitar', 'ukulele']);
 const VALID_FONT_SIZES = new Set(['sm', 'base', 'lg', 'xl']);
 const VALID_COLUMN_MODES = new Set(['single', 'two-column', 'three-column']);
 const VALID_DOCK_POSITIONS = new Set(['bottom', 'top']);
+
+/** Canonical strum notation when it parses; legacy free text is kept (trimmed) so nothing is lost. */
+function normalizeStoredStrum(raw: unknown): string | undefined {
+  if (typeof raw !== 'string' || !raw.trim()) return undefined;
+  return canonicalStrumPattern(raw) ?? raw.trim().slice(0, MAX_STORED_LENGTH);
+}
 
 function hasDangerousKey(obj: Record<string, unknown>): boolean {
   return (
@@ -110,7 +117,8 @@ export function sanitizeUserTab(raw: unknown): UserTab | null {
     capo,
     bpm,
     difficulty,
-    strummingPattern: typeof obj.strummingPattern === 'string' && obj.strummingPattern.trim() ? obj.strummingPattern.trim().slice(0, 100) : undefined,
+    strummingPattern: normalizeStoredStrum(obj.strummingPattern),
+    timeSignature: typeof obj.timeSignature === 'string' && /^\d{1,2}\/\d{1,2}$/.test(obj.timeSignature.trim()) ? obj.timeSignature.trim() : undefined,
     tags,
     isFingerstyle: Boolean(obj.isFingerstyle),
     key: typeof obj.key === 'string' && obj.key.trim() ? obj.key.trim().slice(0, 10) : undefined,

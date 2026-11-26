@@ -1,5 +1,6 @@
 import React from 'react';
 import type { SongMetadata, Instrument, Difficulty } from '../../lib/types';
+import { StrumPatternEditor } from '../strum/StrumPatternEditor';
 
 interface MetadataFormProps {
   metadata: SongMetadata;
@@ -99,20 +100,6 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({ metadata, onChange }
         </select>
       </div>
 
-      <div className="sm:col-span-2">
-        <label htmlFor="meta-strumming-input" className="block font-medium text-walnut mb-1">Strumming Pattern (Optional)</label>
-        <input
-          id="meta-strumming-input"
-          name="strummingPattern"
-          type="text"
-          autoComplete="off"
-          value={metadata.strummingPattern ?? ''}
-          onChange={(e) => onChange({ strummingPattern: e.target.value || undefined })}
-          placeholder="e.g. D - D U - U D U…"
-          className="w-full min-h-[44px] px-3 py-1.5 rounded-lg bg-surface border border-warm text-espresso font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:border-transparent"
-        />
-      </div>
-
       <div className="flex items-center gap-2 pt-5">
         <input
           type="checkbox"
@@ -125,6 +112,16 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({ metadata, onChange }
         <label htmlFor="fingerstyle-check" className="font-medium text-walnut select-none cursor-pointer">
           Has Fingerstyle / ASCII Tab
         </label>
+      </div>
+
+      <div className="sm:col-span-2 md:col-span-3 pt-2 border-t border-warm/60">
+        <StrumPatternEditor
+          idPrefix="import-strum"
+          value={metadata.strummingPattern}
+          timeSignature={metadata.timeSignature}
+          bpm={metadata.bpm}
+          onChange={onChange}
+        />
       </div>
     </div>
   );

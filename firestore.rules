@@ -18,7 +18,9 @@ service cloud.firestore {
         && data.visibility in ['private', 'public']
         && data.instrument in ['guitar', 'ukulele']
         && data.difficulty in ['Beginner', 'Intermediate', 'Advanced']
-        && (!('language' in data) || data.language in ['english', 'hindi', 'bengali', 'misc']);
+        && (!('language' in data) || data.language in ['english', 'hindi', 'bengali', 'misc'])
+        && (!('strummingPattern' in data) || (data.strummingPattern is string && data.strummingPattern.size() <= 400))
+        && (!('timeSignature' in data) || (data.timeSignature is string && data.timeSignature.size() <= 8));
     }
 
     function isAdmin() {

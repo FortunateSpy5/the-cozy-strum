@@ -6,6 +6,7 @@ import type { SongCategory, Difficulty, Instrument } from '../types';
 import { parseSongText } from '../parser/songParser';
 import { inferLanguage, type SongLanguage } from '../language';
 import { saveUserTab } from '../storage/tabStorage';
+import { canonicalStrumPattern } from '../music/strumPattern';
 
 export interface TabSubmissionInput {
   title: string;
@@ -68,6 +69,11 @@ export async function submitTab(
     ? Math.floor(input.releaseYear)
     : undefined;
 
+  const strummingPattern = canonicalStrumPattern(input.strummingPattern);
+  if (strummingPattern === null) {
+    throw new Error('The strumming pattern is not valid. Use D, U, X, B and - (for example "D - D U - U D U").');
+  }
+
   const cloudTab: CloudTab = {
     id,
     slug,
@@ -94,8 +100,8 @@ export async function submitTab(
     ...(releaseYear ? { releaseYear } : {}),
     ...(bpm ? { bpm } : {}),
     ...(input.key?.trim() ? { key: input.key.trim() } : {}),
-    ...(input.timeSignature?.trim() ? { timeSignature: input.timeSignature.trim() } : {}),
-    ...(input.strummingPattern?.trim() ? { strummingPattern: input.strummingPattern.trim() } : {}),
+    ...(input.timeSignature?.trim() ? { timeSignature: input.timeSignature.trim().slice(0, 8) } : {}),
+    ...(strummingPattern ? { strummingPattern } : {}),
     ...(input.lrclibId ? { lrclibId: input.lrclibId } : {}),
   };
 

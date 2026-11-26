@@ -35,7 +35,7 @@ export function getSampleMetadata(): SongMetadata {
     capo: 2,
     bpm: 88,
     difficulty: 'beginner',
-    strummingPattern: 'D - D - D U D - D - D U D U',
+    strummingPattern: 'D - D U - U D U | D - D U - U D U',
     tags: ['90s', 'britpop', 'acoustic-classic'],
     isFingerstyle: false,
     key: 'Em',

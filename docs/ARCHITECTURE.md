@@ -100,7 +100,8 @@ Catalog tab ids equal their slug (e.g. `hotel-california`). Ids used to be `seed
 ```typescript
 export interface CloudTab extends TabSummary {
   content: string; // Full raw tab and lyric text
-  strummingPattern?: string;
+  strummingPattern?: string; // Canonical strum notation, e.g. "Verse: >D - D U - U D U; Chorus: D D D D" (see lib/music/strumPattern.ts)
+  timeSignature?: string; // e.g. "4/4", "6/8"; sets the strum grid and metronome beats
   lrclibId?: number;
   authorUid: string;
   authorName: string;

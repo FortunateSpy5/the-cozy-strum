@@ -106,7 +106,12 @@ The music code lives in `src/lib/music/`:
 - `useWakeLock`
 - `usePerSongPracticeMemory`
 
-The metronome uses Web Audio (`lib/music/audioMetronome.ts`).
+The metronome uses Web Audio (`lib/audio/rhythmEngine.ts`, a look-ahead scheduler that ticks per pattern slot, plus `lib/audio/strumSynth.ts` for a synthesized strum). `lib/audio/` is the browser-only home for audio. Keep it out of the pure `lib/music/` folder.
+
+**Strumming patterns.** `strummingPattern` is one canonical, human-readable string, e.g. `>D - D U - U D U | D - D U - U X U` or `Verse: D - D U; Chorus: D D D D`. Tokens are `D` down, `U` up, `X` chuck, `B` bass note, and `-` miss; `>` accents the next stroke, `|` separates bars, `;` separates named sections. Rules:
+- Parse and serialize only through `lib/music/strumPattern.ts`. `canonicalStrumPattern` normalizes loose input; submit rejects invalid input, and backup restore keeps legacy free text.
+- Beats, counts and grouping come from `lib/music/strumGrid.ts` and the song's `timeSignature`. A metronome beat is the signature's lower note, so 6/8 counts 1–6 in two groups of three. Patterns whose slot count doesn't fit a whole bar render in a free layout.
+- UI lives in `components/strum/`: `StrumPatternView` (arrow grid with a playhead), `StrumChip` (in the song header; opens the metronome), and `StrumPatternEditor` (presets, a tap grid per section, typed notation, and Listen), used by `/submit` and `/import`. Presets are in `lib/music/strumPresets.ts`, and a test checks that each one fills whole bars.
 
 **Directory map.** `src/components/<feature>/` holds UI. `src/lib/{music,parser}/` holds pure logic. `src/lib/firebase/` has one `*Service.ts` per collection, plus `config.ts`, `auth.ts`, and `types.ts`. `src/lib/storage/` wraps `localStorage` and handles export (backup JSON, ZIP, Markdown). `src/lib/lyrics/lrclibService.ts` is the LRCLIB client. Shared types live in `src/lib/types.ts` and `src/lib/firebase/types.ts`.
 

@@ -15,7 +15,7 @@ Part of the **Cozy Web Suite**:
 - **Zero Distractions**: No subscription banners, no popups, no auto-playing video ads, no telemetry.
 - **100% Static Pre-rendering & Cloud Firestore Agility**: Powered by Astro 5 with static output (`output: 'static'`) deployed on Netlify, paired with Cloud Firestore for near-zero-read persistent cloud library, personal favorites, custom setlists, and 243+ pre-rendered acoustic songs.
 - **Google Auth & Personal Practice Ecosystem**: 1-click Google Sign-In with per-song memory (remembers user's custom Capo, Transposition offset, and Auto-scroll speed), custom setlist builder, and personal vault.
-- **Community Submission Studio (`/submit`)**: Submit guitar & ukulele tabs with 1-click **LRCLIB open-source synced lyrics** auto-fetch, live split-screen preview, and syntax validation.
+- **Community Submission Studio (`/submit`)**: Submit guitar & ukulele tabs with 1-click **LRCLIB open-source synced lyrics** auto-fetch, live split-screen preview, syntax validation, and a **strumming pattern editor** (presets per time signature, a tap-to-cycle grid for each song section, typed notation like `D - D U - U D U`, and a Listen button).
 - **Admin Moderation & DMCA Portal (`/admin` & `/dmca`)**: Role-based admin console for approving community submissions and processing DMCA copyright takedown requests with full legal compliance.
 - **Browse by Language**: English, Hindi, Bengali, and Misc. chips on the Song Directory (`/explore?lang=bengali`), with live counts that follow your other filters.
 - **One-Tap Add to List**: Add any song to a setlist (or start a new one) right from the directory or the player. Works signed out too, saved in your browser.
@@ -29,7 +29,7 @@ Part of the **Cozy Web Suite**:
 - **Sticky Practice Dock**:
   - **Calibrated Auto-Scroller**: Smooth `requestAnimationFrame` scroller (`0.5x` to `10.0x`, ~14 px/s at 1.0x) with subpixel accumulation preventing fractional freeze, `Space` toggle, and smart pause on manual wheel scroll.
   - **Fit-to-Screen Stage Mode (`S` / `C`)**: Multi-column layout with section break protection to read full songs without scrolling on desktop/tablets.
-  - **Web Audio Click Metronome (`M`)**: High-precision synthetic click engine (40–240 BPM), volume control, and animated strumming rhythm visualizer (`D - D U - U D U`).
+  - **Metronome & Strum Trainer (`M`)**: Web Audio click (40–240 BPM) that follows the song's time signature, with an arrow-grid strumming visualizer (beat counts like `1 & 2 &`, accents, chucks, bass notes, per-section patterns), a moving playhead, and an optional synthesized strum so you can hear the rhythm. Tap the strum chip under the song title to open it.
   - **Instrument Toggle (`I`)**: Instantly switch between Guitar and Ukulele voicings.
   - **Font Sizing (`A-` / `A+`)**: Proportional monospace scaling.
   - **Mobile Touch Optimization**: Compact single-row dock avoiding awkward multi-row wrapping on small phone screens.

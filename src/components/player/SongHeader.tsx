@@ -12,6 +12,7 @@ interface SongHeaderProps {
   isFavorited?: boolean;
   isSavingPrefs?: boolean;
   onToggleFavorite?: () => void;
+  onOpenMetronome?: () => void;
 }
 
 export const SongHeader: React.FC<SongHeaderProps> = ({
@@ -22,6 +23,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
   isFavorited,
   isSavingPrefs,
   onToggleFavorite,
+  onOpenMetronome,
 }) => {
   const [copied, setCopied] = useState(false);
   const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -154,7 +156,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
         </div>
       </div>
 
-      <SongSpecStrip metadata={metadata} reportId={editSlug} />
+      <SongSpecStrip metadata={metadata} reportId={editSlug} onOpenStrum={onOpenMetronome} />
     </div>
   );
 };

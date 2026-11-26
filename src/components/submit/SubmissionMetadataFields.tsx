@@ -4,6 +4,7 @@ import type { TabSubmissionInput } from '../../lib/firebase/submitService';
 import { CategorySelector } from './CategorySelector';
 import { MusicalTuningFields } from './MusicalTuningFields';
 import { VisibilitySelector } from './VisibilitySelector';
+import { StrumPatternEditor } from '../strum/StrumPatternEditor';
 
 interface SubmissionMetadataFieldsProps {
   input: TabSubmissionInput;
@@ -127,6 +128,14 @@ export const SubmissionMetadataFields = React.memo(function SubmissionMetadataFi
         instrument={input.instrument}
         capo={input.capo}
         difficulty={input.difficulty}
+        bpm={input.bpm}
+        onChange={onChange}
+      />
+
+      <StrumPatternEditor
+        idPrefix="submit-strum"
+        value={input.strummingPattern}
+        timeSignature={input.timeSignature}
         bpm={input.bpm}
         onChange={onChange}
       />

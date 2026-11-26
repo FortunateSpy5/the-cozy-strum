@@ -120,6 +120,8 @@ export function CloudTabLoaderIsland(): React.JSX.Element {
         bpm: tab.bpm,
         difficulty: tab.difficulty.toLowerCase() as 'beginner' | 'intermediate' | 'advanced',
         strummingPattern: tab.strummingPattern,
+        timeSignature: tab.timeSignature,
+        key: tab.key,
         tags: [tab.instrument, tab.difficulty.toLowerCase()],
         isFingerstyle: tab.isFingerstyle,
         createdAt: tab.createdAt,
