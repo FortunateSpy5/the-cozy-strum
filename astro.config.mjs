@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  // Fetch a page's HTML when its link is hovered/focused, so navbar clicks feel instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: {
     format: 'directory',
   },

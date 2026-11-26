@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { User } from 'firebase/auth';
 import { LogIn, ChevronDown, Loader2 } from 'lucide-react';
 import { signInWithGoogle, logout, subscribeToAuth } from '../../lib/firebase/auth';
-import { isFirebaseConfigured } from '../../lib/firebase/config';
+import { isFirebaseConfigured } from '../../lib/firebase/app';
 import type { UserProfile } from '../../lib/firebase/types';
 import { UserDropdownContent } from './UserDropdownContent';
 
@@ -71,7 +71,9 @@ export function UserMenuIsland(): React.JSX.Element {
     await logout();
   };
 
-  if (isLoading) {
+  // While Firebase restores the session we already know the last profile (cached), so show
+  // the avatar straight away; only a first-ever visit shows the skeleton.
+  if (isLoading && !profile) {
     return (
       <div className="h-9 w-24 rounded-lg bg-warm/30 animate-pulse flex items-center justify-center">
         <Loader2 className="w-4 h-4 text-walnut/40 animate-spin" />
@@ -79,7 +81,7 @@ export function UserMenuIsland(): React.JSX.Element {
     );
   }
 
-  if (!user) {
+  if (!user && !isLoading) {
     return (
       <div className="relative flex items-center">
         <button
@@ -105,7 +107,9 @@ export function UserMenuIsland(): React.JSX.Element {
     );
   }
 
-  const initials = (profile?.displayName || user.displayName || user.email || 'M')
+  const displayName = profile?.displayName || user?.displayName || 'Musician';
+  const photoURL = user?.photoURL || profile?.photoURL;
+  const initials = (profile?.displayName || user?.displayName || user?.email || 'M')
     .slice(0, 2)
     .toUpperCase();
 
@@ -113,16 +117,16 @@ export function UserMenuIsland(): React.JSX.Element {
     <div className="relative" ref={menuRef}>
       <button
         ref={triggerRef}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => user && setIsOpen((prev) => !prev)}
         aria-haspopup="true"
         aria-expanded={isOpen}
         aria-label="User account menu"
         className="min-h-[44px] flex items-center gap-2 p-1 pl-2 pr-2.5 rounded-lg border border-warm bg-canvas hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors cursor-pointer"
       >
-        {user.photoURL ? (
+        {photoURL ? (
           <img
-            src={user.photoURL}
-            alt={user.displayName || 'User profile'}
+            src={photoURL}
+            alt={displayName}
             className="w-7 h-7 rounded-full object-cover border border-warm"
             referrerPolicy="no-referrer"
           />
@@ -132,12 +136,12 @@ export function UserMenuIsland(): React.JSX.Element {
           </div>
         )}
         <span className="hidden md:inline-block max-w-[100px] truncate text-xs font-medium text-espresso">
-          {profile?.displayName || user.displayName || 'Musician'}
+          {displayName}
         </span>
         <ChevronDown className={`w-3.5 h-3.5 text-walnut transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
-      {isOpen && (
+      {isOpen && user && (
         <UserDropdownContent
           user={user}
           profile={profile}

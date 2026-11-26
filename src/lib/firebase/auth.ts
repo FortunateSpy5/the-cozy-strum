@@ -2,11 +2,13 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
-  onAuthStateChanged,
+  browserPopupRedirectResolver,
   type User,
   type Unsubscribe,
 } from 'firebase/auth';
-import { getFirebaseAuth, getFirebaseDb, isFirebaseConfigured, getEnvVar } from './config';
+import { isFirebaseConfigured, getEnvVar } from './app';
+import { getFirebaseAuth } from './authClient';
+import { subscribeSession, clearSessionCache, type AuthCallback } from './authSession';
 import type { UserProfile } from './types';
 
 function getSuperAdminEmail(): string {
@@ -21,7 +23,6 @@ export function isUserSuperAdmin(email: string | null | undefined): boolean {
 }
 
 export async function ensureUserProfileDoc(user: User): Promise<UserProfile> {
-  const db = getFirebaseDb();
   const superAdmin = isUserSuperAdmin(user.email);
   const now = new Date().toISOString();
 
@@ -38,11 +39,16 @@ export async function ensureUserProfileDoc(user: User): Promise<UserProfile> {
     updatedAt: now,
   };
 
+  // Firestore is loaded only when a profile actually has to be fetched (not on every page).
+  const [{ getFirebaseDb }, { doc, getDoc, setDoc, updateDoc }] = await Promise.all([
+    import('./config'),
+    import('firebase/firestore'),
+  ]);
+  const db = getFirebaseDb();
   if (!db) {
     return defaultProfile;
   }
 
-  const { doc, getDoc, setDoc, updateDoc } = await import('firebase/firestore');
   const userRef = doc(db, 'users', user.uid);
   const snap = await getDoc(userRef);
 
@@ -80,39 +86,24 @@ export async function signInWithGoogle(): Promise<{ user: User; profile: UserPro
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
 
-  const result = await signInWithPopup(auth, provider);
+  const result = await signInWithPopup(auth, provider, browserPopupRedirectResolver);
   const profile = await ensureUserProfileDoc(result.user);
   return { user: result.user, profile };
 }
 
 export async function logout(): Promise<void> {
   const auth = getFirebaseAuth();
+  clearSessionCache();
   if (auth) {
     await signOut(auth);
   }
 }
 
-export function subscribeToAuth(
-  callback: (user: User | null, profile: UserProfile | null, loading: boolean) => void
-): Unsubscribe {
-  const auth = getFirebaseAuth();
-  if (!auth) {
-    callback(null, null, false);
-    return () => {};
-  }
-
-  return onAuthStateChanged(auth, async (currentUser) => {
-    if (!currentUser) {
-      callback(null, null, false);
-      return;
-    }
-
-    try {
-      const profile = await ensureUserProfileDoc(currentUser);
-      callback(currentUser, profile, false);
-    } catch (err) {
-      console.error('[The Cozy Strum] Error fetching user profile:', err);
-      callback(currentUser, null, false);
-    }
-  });
+/**
+ * Shared, cached auth + profile session (see authSession.ts). While Firebase restores the
+ * session, callbacks get `(null, lastKnownProfile, true)`; ignore `loading` emissions if you
+ * need a definite signed-in/out answer.
+ */
+export function subscribeToAuth(callback: AuthCallback): Unsubscribe {
+  return subscribeSession(callback, ensureUserProfileDoc);
 }

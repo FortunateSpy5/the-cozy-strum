@@ -9,7 +9,9 @@ import {
 import { getFirebaseDb } from './config';
 import type { UserProfile, SongPracticePreference } from './types';
 
-export const USER_PROFILE_EVENT = 'cozy:user-profile-updated';
+import { USER_PROFILE_EVENT } from './authSession';
+
+export { USER_PROFILE_EVENT };
 
 export function notifyUserProfileChanged(profile: UserProfile): void {
   if (typeof window !== 'undefined') {
@@ -125,21 +127,4 @@ export async function saveSongPracticePreferences(
     };
     notifyUserProfileChanged(updatedProfile);
   }
-}
-
-export async function recordRecentlyPlayed(uid: string, tabId: string): Promise<void> {
-  const db = getFirebaseDb();
-  if (!db) return;
-
-  const profile = await getUserProfile(uid);
-  if (!profile) return;
-
-  const existing = profile.recentlyPlayedIds || [];
-  const updated = [tabId, ...existing.filter((id) => id !== tabId)].slice(0, 20);
-
-  const userRef = doc(db, 'users', uid);
-  await updateDoc(userRef, {
-    recentlyPlayedIds: updated,
-    updatedAt: new Date().toISOString(),
-  });
 }

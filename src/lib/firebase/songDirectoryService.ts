@@ -1,5 +1,3 @@
-import { doc, getDoc } from 'firebase/firestore';
-import { getFirebaseDb } from './config';
 import type { CompactSongEntry, SongDirectoryDoc } from './types';
 import { toLanguageCode, type SongLanguage, type LanguageCode } from '../language';
 import { normalizeTabId } from '../tabIds';
@@ -34,7 +32,9 @@ export async function getSongDirectory(forceRefresh = false): Promise<SongDirect
     }
   }
 
-  // 2. Fetch single compact document from Firestore (1 DB read)
+  // 2. Fetch single compact document from Firestore (1 DB read). Firestore is imported
+  //    here, not at module load, so the home page doesn't download it until search is used.
+  const [{ getFirebaseDb }, { doc, getDoc }] = await Promise.all([import('./config'), import('firebase/firestore')]);
   const db = getFirebaseDb();
   if (db) {
     try {

@@ -38,10 +38,14 @@ export function SetlistsManagerIsland(): React.JSX.Element {
       setAllTabs(Array.from(map.values()));
     });
 
-    const unsub = subscribeToAuth((currentUser, currentProfile) => {
+    let loadedUid: string | null = null;
+    const unsub = subscribeToAuth((currentUser, currentProfile, authLoading) => {
+      if (authLoading) return;
       setUser(currentUser);
       setProfile(currentProfile);
       const uid = currentUser?.uid || 'local-user';
+      if (uid === loadedUid) return; // profile-only update: lists unchanged
+      loadedUid = uid;
       getUserSetlists(uid).then((res) => {
         setSetlists(res);
         setIsLoading(false);

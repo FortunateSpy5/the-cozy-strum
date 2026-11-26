@@ -12,6 +12,7 @@ import {
 import { getFirebaseDb } from './config';
 import type { Setlist } from './types';
 import { normalizeTabIds } from '../tabIds';
+import { readCloudCache, writeCloudCache, invalidateCloudCache, findCachedSetlist } from './setlistCache';
 
 /** Setlists saved before catalog ids changed may hold legacy `seed-…` ids. */
 function withCurrentIds(setlist: Setlist): Setlist {
@@ -19,7 +20,6 @@ function withCurrentIds(setlist: Setlist): Setlist {
 }
 
 const LOCAL_KEY = 'cozy_strum_local_setlists';
-
 function getLocalSetlists(): Setlist[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -45,11 +45,18 @@ export async function getUserSetlists(uid: string): Promise<Setlist[]> {
     return getLocalSetlists().filter((s) => s.ownerUid === uid || s.ownerUid === 'local-user');
   }
 
+  // Signed-out users never have cloud lists; skip a query that the rules would reject.
+  if (uid === 'local-user') return getLocalSetlists().filter((s) => s.ownerUid === 'local-user');
+
+  const cached = readCloudCache(uid);
+  if (cached) return cached;
+
   try {
     const snap = await getDocs(query(collection(db, 'setlists'), where('ownerUid', '==', uid)));
     const list: Setlist[] = [];
     snap.forEach((d) => list.push(withCurrentIds({ id: d.id, ...(d.data() as Omit<Setlist, 'id'>) })));
     list.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+    writeCloudCache(uid, list);
     return list;
   } catch (err) {
     console.warn('[The Cozy Strum] Error fetching user setlists, falling back to local:', err);
@@ -58,6 +65,8 @@ export async function getUserSetlists(uid: string): Promise<Setlist[]> {
 }
 
 export async function getSetlistById(setlistId: string): Promise<Setlist | null> {
+  const cached = findCachedSetlist(setlistId);
+  if (cached) return withCurrentIds(cached);
   const db = getFirebaseDb();
   if (db) {
     try {
@@ -77,6 +86,7 @@ export async function createSetlist(
   description = '',
   initialTabIds: string[] = []
 ): Promise<Setlist> {
+  invalidateCloudCache();
   const now = new Date().toISOString();
   const db = getFirebaseDb();
   const id = `setlist-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -110,6 +120,7 @@ export async function updateSetlist(
   setlistId: string,
   updates: Partial<Pick<Setlist, 'title' | 'description' | 'isPublic' | 'tabIds'>>
 ): Promise<void> {
+  invalidateCloudCache();
   const now = new Date().toISOString();
   const db = getFirebaseDb();
 
@@ -129,6 +140,7 @@ export async function updateSetlist(
 }
 
 export async function deleteSetlist(setlistId: string): Promise<void> {
+  invalidateCloudCache();
   const db = getFirebaseDb();
   if (db) {
     try {

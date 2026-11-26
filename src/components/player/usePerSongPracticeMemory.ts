@@ -6,7 +6,6 @@ import type { UserProfile, SongPracticePreference } from '../../lib/firebase/typ
 import {
   toggleFavoriteTab,
   saveSongPracticePreferences,
-  recordRecentlyPlayed,
   onUserProfileChanged,
 } from '../../lib/firebase/userService';
 
@@ -37,6 +36,10 @@ export function usePerSongPracticeMemory({
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isSavingPrefs, setIsSavingPrefs] = useState<boolean>(false);
   const hasRestoredRef = useRef<boolean>(false);
+  // Last preferences known to be stored, so unchanged values never trigger a write.
+  const lastSavedKeyRef = useRef<string>(
+    JSON.stringify({ transpose: currentSemitones, scrollSpeed: currentSpeed, instrumentView: currentInstrument })
+  );
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const onRestorePreferencesRef = useRef(onRestorePreferences);
   onRestorePreferencesRef.current = onRestorePreferences;
@@ -50,13 +53,10 @@ export function usePerSongPracticeMemory({
   }, []);
 
   useEffect(() => {
+    // Recently played is kept locally (recentSongsStorage); no per-view Firestore write.
     const unsubAuth = subscribeToAuth((currentUser, currentProfile) => {
       setUser(currentUser);
       setProfile(currentProfile);
-
-      if (currentUser && tabId) {
-        recordRecentlyPlayed(currentUser.uid, tabId).catch(() => {});
-      }
     });
 
     const unsubProfile = onUserProfileChanged((updatedProfile) => {
@@ -75,6 +75,9 @@ export function usePerSongPracticeMemory({
       const saved = profile.songPreferences?.[tabId];
       if (saved) {
         hasRestoredRef.current = true;
+        lastSavedKeyRef.current = JSON.stringify({
+          transpose: saved.transpose, scrollSpeed: saved.scrollSpeed, instrumentView: saved.instrumentView,
+        });
         onRestorePreferencesRef.current(saved);
       }
     }
@@ -83,6 +86,9 @@ export function usePerSongPracticeMemory({
   // Debounce saving song preferences (2500ms)
   useEffect(() => {
     if (!user || !tabId) return;
+    const prefs = { transpose: currentSemitones, scrollSpeed: currentSpeed, instrumentView: currentInstrument };
+    const key = JSON.stringify(prefs);
+    if (key === lastSavedKeyRef.current) return; // nothing changed: no write
 
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
@@ -91,11 +97,8 @@ export function usePerSongPracticeMemory({
     debounceTimerRef.current = setTimeout(async () => {
       try {
         if (isMountedRef.current) setIsSavingPrefs(true);
-        await saveSongPracticePreferences(user.uid, tabId, {
-          transpose: currentSemitones,
-          scrollSpeed: currentSpeed,
-          instrumentView: currentInstrument,
-        });
+        await saveSongPracticePreferences(user.uid, tabId, prefs);
+        lastSavedKeyRef.current = key;
       } catch {
         // silent sync fallback
       } finally {

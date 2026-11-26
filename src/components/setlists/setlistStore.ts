@@ -38,9 +38,11 @@ export function ensureSetlistsLoaded(): Promise<void> {
   if (loading) return loading;
   loading = new Promise((resolve) => {
     // Stays subscribed so lists follow sign-in / sign-out.
-    subscribeToAuth((user, profile) => {
+    subscribeToAuth((user, profile, authLoading) => {
+      if (authLoading) return; // wait for a definite signed-in / signed-out state
       const uid = user?.uid || 'local-user';
       const ownerName = profile?.displayName || user?.displayName || 'Musician';
+      if (state.loaded && uid === state.uid) return; // profile-only update: lists unchanged
       getUserSetlists(uid)
         .then((lists) => setState({ loaded: true, uid, ownerName, lists }))
         .catch(() => setState({ loaded: true, uid, ownerName, lists: [] }))
