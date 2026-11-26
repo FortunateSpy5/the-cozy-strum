@@ -7841,5 +7841,36 @@
       "G"
     ],
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
+  },
+  {
+    "id": "the-sun-will-never-settle",
+    "slug": "the-sun-will-never-settle",
+    "title": "The Sun Will Never Settle",
+    "artist": "Kingfishr",
+    "categories": [
+      "Folk",
+      "Indie",
+      "Acoustic",
+      "Campfire"
+    ],
+    "language": "english",
+    "instrument": "guitar",
+    "tuning": "Standard (E A D G B E)",
+    "capo": 2,
+    "difficulty": "Beginner",
+    "isFingerstyle": false,
+    "chordsUsed": [
+      "C",
+      "F",
+      "G",
+      "Am",
+      "Em"
+    ],
+    "updatedAt": "2026-11-26T15:16:57.113Z",
+    "releaseYear": 2026,
+    "category": "Folk",
+    "bpm": 110,
+    "key": "D",
+    "timeSignature": "6/8"
   }
 ]

@@ -9669,5 +9669,46 @@
     "viewsCount": 0,
     "createdAt": "2026-11-09T22:19:00.261479+00:00",
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
+  },
+  {
+    "id": "the-sun-will-never-settle",
+    "slug": "the-sun-will-never-settle",
+    "title": "The Sun Will Never Settle",
+    "artist": "Kingfishr",
+    "album": "",
+    "releaseYear": 2026,
+    "category": "Folk",
+    "categories": [
+      "Folk",
+      "Indie",
+      "Acoustic",
+      "Campfire"
+    ],
+    "language": "english",
+    "instrument": "guitar",
+    "tuning": "Standard (E A D G B E)",
+    "capo": 2,
+    "bpm": 110,
+    "key": "D",
+    "timeSignature": "6/8",
+    "difficulty": "Beginner",
+    "isFingerstyle": false,
+    "strummingPattern": "D - D U D U",
+    "content": "[Verse 1]\n\n   C\nMy heart it has been broken\n   F            C\nBy who I cannot tell\n   C\nBy what I loved and what I lost\n    F          G\nAnd what I did as well\n   Am              Em\nIf leaving you was easy\n        F               C\nWell it wouldn’t mean a thing\n       C                 G\nIf you want to know what life’s about\n       F                C\nYou’ll have to feel the sting\n\n\n[Chorus 1]\n\n       F      Am\nOf the lonely night\n    F                Am\nThe tears you cannot fight\nF                   Am\nHowlin’ through the morning\n     G\nEven though you know you’re right\n          C                Am\nWell they say the world is changing\n    C (Run)            F\nAnd that might well be true\n        Am             G\nBut the sun will never settle\n       F               C\nOn the love I have for you\n    Am             G\nThe sun will never settle\n       F               C\nOn the love I have for you\n\n\n[Verse 2]\n\n    C\nNow when the worst is over\n    F               C\nAnd all is said and done\n    C\nAnd both of us are living in\n    F              G\nThe future that we won\n  Am               Em\nA hundred thousand years or more\n      F              C\nCould easily pass me by\n        C                G\nBut the pain’ll still be painted\n       F               C\nOn the cruel Britannia skies\n\n\n[Chorus 2]\n\n           F      Am\nAnd on the lonely night\n    F                Am\nThe tears you cannot fight\nF                   Am\nHowlin’ through the morning\n     G\nEven though you know you’re right\n          C                Am\nWell they say the world is changing\n    C (Run)            F\nAnd that might well be true\n        Am             G\nBut the sun will never settle\n       F               C\nOn the love I have for you\n    Am             G\nThe sun will never settle\n       F               C\nOn the love I have for you\n\n\n[Chorus 3]\n\n           F      Am\nAnd on the lonely night\n    F                Am\nThe tears you cannot fight\nF                   Am\nHowlin’ through the morning\n     G\nEven though you know you’re right\n          C                Am\nWell they say the world is changing\n    C (Run)            F\nAnd that might well be true\n        Am             G\nBut the sun will never settle\n       F               C\nOn the love I have for you\n    Am             G\nThe sun will never settle\n       F               C\nOn the love I have for you\n        Am             G\nOh, the sun will never settle\n       F               C\nOn the love I have for you\n    Am             G\nThe sun will never settle\n       F               C\nOn the love I have for you",
+    "chordsUsed": [
+      "C",
+      "F",
+      "G",
+      "Am",
+      "Em"
+    ],
+    "authorUid": "system-seed",
+    "authorName": "The Cozy Strum Archive",
+    "visibility": "public",
+    "status": "approved",
+    "favoritesCount": 0,
+    "viewsCount": 0,
+    "createdAt": "2026-11-26T15:16:57.113Z",
+    "updatedAt": "2026-11-26T15:16:57.113Z"
   }
 ]
