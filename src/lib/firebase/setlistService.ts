@@ -11,6 +11,12 @@ import {
 } from 'firebase/firestore';
 import { getFirebaseDb } from './config';
 import type { Setlist } from './types';
+import { normalizeTabIds } from '../tabIds';
+
+/** Setlists saved before catalog ids changed may hold legacy `seed-…` ids. */
+function withCurrentIds(setlist: Setlist): Setlist {
+  return { ...setlist, tabIds: normalizeTabIds(setlist.tabIds ?? []) };
+}
 
 const LOCAL_KEY = 'cozy_strum_local_setlists';
 
@@ -18,7 +24,7 @@ function getLocalSetlists(): Setlist[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = localStorage.getItem(LOCAL_KEY);
-    return raw ? (JSON.parse(raw) as Setlist[]) : [];
+    return raw ? (JSON.parse(raw) as Setlist[]).map(withCurrentIds) : [];
   } catch {
     return [];
   }
@@ -42,7 +48,7 @@ export async function getUserSetlists(uid: string): Promise<Setlist[]> {
   try {
     const snap = await getDocs(query(collection(db, 'setlists'), where('ownerUid', '==', uid)));
     const list: Setlist[] = [];
-    snap.forEach((d) => list.push({ id: d.id, ...(d.data() as Omit<Setlist, 'id'>) }));
+    snap.forEach((d) => list.push(withCurrentIds({ id: d.id, ...(d.data() as Omit<Setlist, 'id'>) })));
     list.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
     return list;
   } catch (err) {
@@ -56,7 +62,7 @@ export async function getSetlistById(setlistId: string): Promise<Setlist | null>
   if (db) {
     try {
       const snap = await getDoc(doc(db, 'setlists', setlistId));
-      if (snap.exists()) return { id: snap.id, ...(snap.data() as Omit<Setlist, 'id'>) };
+      if (snap.exists()) return withCurrentIds({ id: snap.id, ...(snap.data() as Omit<Setlist, 'id'>) });
     } catch (err) {
       console.warn('[The Cozy Strum] Error fetching setlist by ID:', err);
     }

@@ -51,6 +51,8 @@ export interface SongMetadata {
   timeSignature?: string;
   createdAt: string;
   slug?: string;
+  /** Stable id used by favorites and lists (catalog id, or local tab id). */
+  id?: string;
   isCustom?: boolean;
 }
 

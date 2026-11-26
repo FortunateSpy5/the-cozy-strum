@@ -1,5 +1,7 @@
 import type { SongCategory } from '../types';
 export { SONG_CATEGORIES, type SongCategory } from '../types';
+import type { SongLanguage, LanguageCode } from '../language';
+export type { SongLanguage, LanguageCode } from '../language';
 
 export type UserRole = 'user' | 'admin';
 
@@ -35,6 +37,8 @@ export interface TabSummary {
   releaseYear?: number;
   category?: string;
   categories: SongCategory[];
+  /** Browse language; older docs may lack it (use resolveLanguage). */
+  language?: SongLanguage;
   instrument: 'guitar' | 'ukulele';
   tuning: string;
   capo: number;
@@ -125,6 +129,7 @@ export interface CompactSongEntry {
   ins: 'g' | 'u'; // 'g' = guitar, 'u' = ukulele
   d: 1 | 2 | 3; // 1 = Beginner, 2 = Intermediate, 3 = Advanced
   f?: 1; // 1 if fingerstyle
+  l?: LanguageCode; // language; missing on older directory docs
   u: number; // updatedAt epoch seconds (for smart cache invalidation)
 }
 

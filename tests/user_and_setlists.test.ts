@@ -27,28 +27,28 @@ describe('Phase 2: Logged-In Practice Features & Setlists', () => {
       title: 'Acoustic Sunset Set',
       description: 'Fingerpicking and soft ballads for evening gig',
       isPublic: false,
-      tabIds: ['seed-acoustic-strumming', 'seed-fingerstyle-blues'],
+      tabIds: ['wonderwall-acoustic', 'dust-in-the-wind'],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
     assert.equal(setlist.tabIds.length, 2);
-    assert.equal(setlist.tabIds[0], 'seed-acoustic-strumming');
+    assert.equal(setlist.tabIds[0], 'wonderwall-acoustic');
 
     // Test reorder
     const reordered = [setlist.tabIds[1]!, setlist.tabIds[0]!];
-    assert.equal(reordered[0], 'seed-fingerstyle-blues');
-    assert.equal(reordered[1], 'seed-acoustic-strumming');
+    assert.equal(reordered[0], 'dust-in-the-wind');
+    assert.equal(reordered[1], 'wonderwall-acoustic');
 
     // Test add tab
-    const withNewTab = [...reordered, 'seed-ukulele-island'];
+    const withNewTab = [...reordered, 'riptide-ukulele'];
     assert.equal(withNewTab.length, 3);
-    assert.equal(withNewTab[2], 'seed-ukulele-island');
+    assert.equal(withNewTab[2], 'riptide-ukulele');
 
     // Test remove tab
-    const afterRemoval = withNewTab.filter((id) => id !== 'seed-acoustic-strumming');
+    const afterRemoval = withNewTab.filter((id) => id !== 'wonderwall-acoustic');
     assert.equal(afterRemoval.length, 2);
-    assert.ok(!afterRemoval.includes('seed-acoustic-strumming'));
+    assert.ok(!afterRemoval.includes('wonderwall-acoustic'));
   });
 
   it('verifies all newly created Phase 2 components remain strictly under 200 lines', () => {

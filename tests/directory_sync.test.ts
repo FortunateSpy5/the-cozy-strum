@@ -25,7 +25,7 @@ describe('Song directory sync (approve / DMCA takedown)', () => {
       { id: 'x', title: 'T', artist: 'A', instrument: 'ukulele', difficulty: 'Advanced', isFingerstyle: true },
       NOW
     );
-    assert.deepEqual(entry, { i: 'x', t: 'T', a: 'A', ins: 'u', d: 3, f: 1, u: NOW_S });
+    assert.deepEqual(entry, { i: 'x', t: 'T', a: 'A', ins: 'u', d: 3, f: 1, l: 'en', u: NOW_S });
   });
 
   it('omits the fingerstyle flag when false', () => {

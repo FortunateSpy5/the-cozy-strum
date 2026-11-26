@@ -205,7 +205,7 @@ describe('Accessibility & UX Verification', () => {
     assert.ok(dmca.includes('<ol'), 'dmca.astro must use semantic <ol> for numbered takedown items');
 
     // 2. SongHeader DMCA link meets touch target and contrast rules
-    const header = fs.readFileSync(path.resolve('src/components/player/SongHeader.tsx'), 'utf-8');
+    const header = fs.readFileSync(path.resolve('src/components/player/SongSpecStrip.tsx'), 'utf-8');
     assert.ok(header.includes('/dmca?tabId='), 'SongHeader must have DMCA link');
     assert.ok(!header.includes('text-walnut/70'), 'DMCA link must not use low-contrast text-walnut/70');
     assert.ok(header.includes('focus-visible:ring-2'), 'DMCA link must have focus ring');

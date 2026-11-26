@@ -17,7 +17,8 @@ service cloud.firestore {
         && data.content is string && data.content.size() <= 65536
         && data.visibility in ['private', 'public']
         && data.instrument in ['guitar', 'ukulele']
-        && data.difficulty in ['Beginner', 'Intermediate', 'Advanced'];
+        && data.difficulty in ['Beginner', 'Intermediate', 'Advanced']
+        && (!('language' in data) || data.language in ['english', 'hindi', 'bengali', 'misc']);
     }
 
     function isAdmin() {

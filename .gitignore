@@ -30,3 +30,6 @@ venv/
 .venv/
 env/
 .env/
+
+# Firestore migration backups (may contain user data)
+firestore-backups/

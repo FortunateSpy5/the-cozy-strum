@@ -78,7 +78,7 @@ export const TabPlayerIsland: React.FC<TabPlayerIslandProps> = ({ metadata, rawT
 
   return (
     <div className="tab-player-container relative min-h-screen">
-      <SetlistGigDock currentTabId={tabId} />
+      <SetlistGigDock currentTabId={metadata.id ?? tabId} />
       <SongHeader
         metadata={metadata} currentKey={currentKey} transposedSemitones={semitones}
         rawTabContent={rawTabContent} isFavorited={isFavorited} isSavingPrefs={isSavingPrefs}

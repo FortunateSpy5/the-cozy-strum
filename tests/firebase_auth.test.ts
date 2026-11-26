@@ -64,9 +64,9 @@ describe('Firebase Auth & Admin Bootstrap Logic', () => {
   it('verifies catalog index fallback structure with category and releaseYear', () => {
     const catalog = createFallbackCatalogIndex();
     assert.ok(catalog.totalCount >= 3, 'Catalog should contain at least 3 seed items');
-    assert.ok(catalog.items['seed-acoustic-strumming']);
+    assert.ok(catalog.items['wonderwall-acoustic']);
 
-    const wonderwall = catalog.items['seed-acoustic-strumming'];
+    const wonderwall = catalog.items['wonderwall-acoustic'];
     assert.ok(wonderwall);
     assert.equal(wonderwall.title, 'Wonderwall');
     assert.equal(wonderwall.releaseYear, 1995);
@@ -74,7 +74,7 @@ describe('Firebase Auth & Admin Bootstrap Logic', () => {
     assert.ok(wonderwall.categories.includes('Campfire'));
     assert.ok(wonderwall.categories.length > 1, 'Song should support multiple predefined categories');
 
-    const dustInTheWind = catalog.items['seed-fingerstyle-blues'];
+    const dustInTheWind = catalog.items['dust-in-the-wind'];
     assert.ok(dustInTheWind);
     assert.equal(dustInTheWind.releaseYear, 1977);
     assert.ok(dustInTheWind.categories.includes('Acoustic'));

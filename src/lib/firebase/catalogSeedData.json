@@ -1,6 +1,6 @@
 [
   {
-    "id": "seed-acoustic-strumming",
+    "id": "wonderwall-acoustic",
     "slug": "wonderwall-acoustic",
     "title": "Wonderwall",
     "artist": "Oasis",
@@ -12,6 +12,7 @@
       "Pop",
       "Campfire"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 2,
@@ -39,13 +40,14 @@
     "category": "Rock"
   },
   {
-    "id": "seed-2441139-bela-bose",
+    "id": "2441139-bela-bose",
     "slug": "2441139-bela-bose",
     "title": "2441139 (Bela Bose)",
     "artist": "Anjan Dutt",
     "categories": [
       "Bengali Modern"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -73,7 +75,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-adure-din",
+    "id": "adure-din",
     "slug": "adure-din",
     "title": "Adure Din",
     "artist": "Ranajoy Bhattacharjee",
@@ -82,6 +84,7 @@
       "Bengali Modern",
       "Indie"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -109,7 +112,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-amaro-porano-jaha-chay",
+    "id": "amaro-porano-jaha-chay",
     "slug": "amaro-porano-jaha-chay",
     "title": "আমার পরান যাহা চায় (Amaro Porano Jaha Chay)",
     "artist": "Rabindranath Tagore",
@@ -117,6 +120,7 @@
       "Bengali Modern",
       "Rabindrasangeet"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -144,7 +148,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-ami-chini-go-chini-tomare",
+    "id": "ami-chini-go-chini-tomare",
     "slug": "ami-chini-go-chini-tomare",
     "title": "Ami Chini Go Chini Tomare",
     "artist": "Rabindranath Tagore",
@@ -152,6 +156,7 @@
       "Bengali Modern",
       "Rabindrasangeet"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -178,7 +183,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-ami-sudhu-khujechi-amay",
+    "id": "ami-sudhu-khujechi-amay",
     "slug": "ami-sudhu-khujechi-amay",
     "title": "Ami Sudhu Khujechi Amay",
     "artist": "Taalpatar Shepai",
@@ -188,6 +193,7 @@
       "Folk",
       "Indie"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -215,7 +221,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-bariye-dao",
+    "id": "bariye-dao",
     "slug": "bariye-dao",
     "title": "Bariye Dao",
     "artist": "Chalo Paltai",
@@ -223,6 +229,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -249,7 +256,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-baundule-ghuri",
+    "id": "baundule-ghuri",
     "slug": "baundule-ghuri",
     "title": "Baundule Ghuri",
     "artist": "Dawshom Awbotaar",
@@ -258,6 +265,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -291,7 +299,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-behaya",
+    "id": "behaya",
     "slug": "behaya",
     "title": "Behaya",
     "artist": "Ekannoborti",
@@ -300,6 +308,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -328,7 +337,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-blackbird",
+    "id": "blackbird",
     "slug": "blackbird",
     "title": "Blackbird",
     "artist": "The Beatles",
@@ -337,6 +346,7 @@
       "Classic Rock",
       "Fingerstyle"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -369,7 +379,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-cant-help-falling-in-love",
+    "id": "cant-help-falling-in-love",
     "slug": "cant-help-falling-in-love",
     "title": "Cant Help Falling In Love",
     "artist": "Elvis Presley",
@@ -377,6 +387,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -411,7 +422,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-decemberer-shohorey",
+    "id": "decemberer-shohorey",
     "slug": "decemberer-shohorey",
     "title": "Decemberer Shohorey",
     "artist": "With Love Calcutta",
@@ -420,6 +431,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -451,7 +463,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-fingerstyle-blues",
+    "id": "dust-in-the-wind",
     "slug": "dust-in-the-wind",
     "title": "Dust in the Wind",
     "artist": "Kansas",
@@ -461,6 +473,7 @@
       "Fingerstyle",
       "Folk"
     ],
+    "language": "english",
     "releaseYear": 1977,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -491,7 +504,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-eight-days-a-week",
+    "id": "eight-days-a-week",
     "slug": "eight-days-a-week",
     "title": "Eight Days A Week",
     "artist": "The Beatles",
@@ -499,6 +512,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -529,7 +543,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-ekhon-onek-raat",
+    "id": "ekhon-onek-raat",
     "slug": "ekhon-onek-raat",
     "title": "Ekhon Onek Raat",
     "artist": "Hemlock Society",
@@ -538,6 +552,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -567,7 +582,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-eleanor-rigby",
+    "id": "eleanor-rigby",
     "slug": "eleanor-rigby",
     "title": "Eleanor Rigby",
     "artist": "The Beatles",
@@ -575,6 +590,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -599,7 +615,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-faded-love",
+    "id": "faded-love",
     "slug": "faded-love",
     "title": "Faded Love",
     "artist": "Patsy Cline",
@@ -609,6 +625,7 @@
       "Classic Rock",
       "Country"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -635,7 +652,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-here-comes-the-sun",
+    "id": "here-comes-the-sun",
     "slug": "here-comes-the-sun",
     "title": "Here Comes The Sun",
     "artist": "The Beatles",
@@ -644,6 +661,7 @@
       "Classic Rock",
       "Fingerstyle"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -675,7 +693,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-hey-jude",
+    "id": "hey-jude",
     "slug": "hey-jude",
     "title": "Hey Jude",
     "artist": "The Beatles",
@@ -683,6 +701,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -713,7 +732,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-hollywood-nights",
+    "id": "hollywood-nights",
     "slug": "hollywood-nights",
     "title": "Hollywood Nights",
     "artist": "Bob Seger & The Silver Bullet Band",
@@ -721,6 +740,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -746,7 +766,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-hotel-california",
+    "id": "hotel-california",
     "slug": "hotel-california",
     "title": "Hotel California",
     "artist": "Eagles",
@@ -754,6 +774,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -783,13 +804,14 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-house-of-the-rising-sun",
+    "id": "house-of-the-rising-sun",
     "slug": "house-of-the-rising-sun",
     "title": "House of the Rising Sun",
     "artist": "The Animals",
     "categories": [
       "Acoustic"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -817,7 +839,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-hurt",
+    "id": "hurt",
     "slug": "hurt",
     "title": "Hurt",
     "artist": "Johnny Cash",
@@ -827,6 +849,7 @@
       "Classic Rock",
       "Country"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -856,7 +879,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-i-want-to-hold-your-hand",
+    "id": "i-want-to-hold-your-hand",
     "slug": "i-want-to-hold-your-hand",
     "title": "I Want To Hold Your Hand",
     "artist": "The Beatles",
@@ -864,6 +887,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -893,7 +917,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-i-will",
+    "id": "i-will",
     "slug": "i-will",
     "title": "I Will",
     "artist": "The Beatles",
@@ -901,6 +925,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -935,7 +960,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-im-a-believer",
+    "id": "im-a-believer",
     "slug": "im-a-believer",
     "title": "Im A Believer",
     "artist": "The Monkees",
@@ -943,6 +968,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -969,7 +995,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-in-my-life",
+    "id": "in-my-life",
     "slug": "in-my-life",
     "title": "In My Life",
     "artist": "The Beatles",
@@ -977,6 +1003,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1008,7 +1035,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-jawl-phoring",
+    "id": "jawl-phoring",
     "slug": "jawl-phoring",
     "title": "Jawl Phoring",
     "artist": "Hemlock Society",
@@ -1017,6 +1044,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1046,7 +1074,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-je-kawta-din-reprise",
+    "id": "je-kawta-din-reprise",
     "slug": "je-kawta-din-reprise",
     "title": "Je Kawta Din (Reprise)",
     "artist": "Dwitiyo Purush",
@@ -1054,6 +1082,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1083,7 +1112,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-je-kawta-din",
+    "id": "je-kawta-din",
     "slug": "je-kawta-din",
     "title": "Je Kawta Din",
     "artist": "Baishe Srabon",
@@ -1092,6 +1121,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1121,7 +1151,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-jodi-boli",
+    "id": "jodi-boli",
     "slug": "jodi-boli",
     "title": "Jodi Boli",
     "artist": "Pratik Kundu",
@@ -1130,6 +1160,7 @@
       "Bengali Modern",
       "Indie"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1158,7 +1189,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-jokhon-porbe-na-mor-payer-chinho",
+    "id": "jokhon-porbe-na-mor-payer-chinho",
     "slug": "jokhon-porbe-na-mor-payer-chinho",
     "title": "Jokhon Porbe Na Mor Payer Chinho",
     "artist": "Rabindranath Tagore",
@@ -1166,6 +1197,7 @@
       "Bengali Modern",
       "Rabindrasangeet"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -1192,7 +1224,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-kichchu-chaini-aami",
+    "id": "kichchu-chaini-aami",
     "slug": "kichchu-chaini-aami",
     "title": "Kichchu Chaini Aami",
     "artist": "Shah Jahan Regency",
@@ -1201,6 +1233,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1227,7 +1260,7 @@
     "category": "Ballad"
   },
   {
-    "id": "seed-kolkata",
+    "id": "kolkata",
     "slug": "kolkata",
     "title": "Kolkata",
     "artist": "Praktan",
@@ -1235,6 +1268,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1264,7 +1298,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-la-vie-en-rose",
+    "id": "la-vie-en-rose",
     "slug": "la-vie-en-rose",
     "title": "La Vie En Rose",
     "artist": "Louis Armstrong",
@@ -1273,6 +1307,7 @@
       "Classic Rock",
       "Jazz"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1303,7 +1338,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-let-it-be",
+    "id": "let-it-be",
     "slug": "let-it-be",
     "title": "Let It Be",
     "artist": "The Beatles",
@@ -1311,6 +1346,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1342,7 +1378,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-love-of-my-life",
+    "id": "love-of-my-life",
     "slug": "love-of-my-life",
     "title": "Love Of My Life",
     "artist": "Queen",
@@ -1351,6 +1387,7 @@
       "Ballad",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1385,7 +1422,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-love-will-keep-us-alive",
+    "id": "love-will-keep-us-alive",
     "slug": "love-will-keep-us-alive",
     "title": "Love Will Keep Us Alive",
     "artist": "Eagles",
@@ -1393,6 +1430,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1421,7 +1459,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-norwegian-wood",
+    "id": "norwegian-wood",
     "slug": "norwegian-wood",
     "title": "Norwegian Wood",
     "artist": "The Beatles",
@@ -1430,6 +1468,7 @@
       "Classic Rock",
       "Fingerstyle"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1464,7 +1503,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-o-je-mane-na-mana",
+    "id": "o-je-mane-na-mana",
     "slug": "o-je-mane-na-mana",
     "title": "O Je Mane Na Mana",
     "artist": "Rabindranath Tagore",
@@ -1472,6 +1511,7 @@
       "Bengali Modern",
       "Rabindrasangeet"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1498,7 +1538,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-ogochhalo-mon",
+    "id": "ogochhalo-mon",
     "slug": "ogochhalo-mon",
     "title": "Ogochhalo Mon",
     "artist": "Taalpatar Shepai",
@@ -1508,6 +1548,7 @@
       "Folk",
       "Indie"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1535,13 +1576,14 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-oliro-kotha-shune",
+    "id": "oliro-kotha-shune",
     "slug": "oliro-kotha-shune",
     "title": "Oliro Kotha Shune",
     "artist": "Hemanta Mukherjee",
     "categories": [
       "Bengali Modern"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -1567,7 +1609,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-pale-blue-eyes",
+    "id": "pale-blue-eyes",
     "slug": "pale-blue-eyes",
     "title": "Pale Blue Eyes",
     "artist": "The Velvet Underground",
@@ -1575,6 +1617,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1602,7 +1645,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-pherari-mon",
+    "id": "pherari-mon",
     "slug": "pherari-mon",
     "title": "Pherari Mon",
     "artist": "Antaheen",
@@ -1611,6 +1654,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1643,7 +1687,7 @@
     "category": "Ballad"
   },
   {
-    "id": "seed-preme-pora-baron",
+    "id": "preme-pora-baron",
     "slug": "preme-pora-baron",
     "title": "Preme Pora Baron",
     "artist": "Sweater",
@@ -1652,6 +1696,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1679,7 +1724,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-purano-sei-diner-kotha",
+    "id": "purano-sei-diner-kotha",
     "slug": "purano-sei-diner-kotha",
     "title": "পুরানো সেই দিনের কথা (Purano Sei Diner Kotha)",
     "artist": "Rabindranath Tagore",
@@ -1687,6 +1732,7 @@
       "Bengali Modern",
       "Rabindrasangeet"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1713,7 +1759,7 @@
     "category": "Bengali Modern"
   },
   {
-    "id": "seed-ukulele-island",
+    "id": "riptide-ukulele",
     "slug": "riptide-ukulele",
     "title": "Riptide (Ukulele Edition)",
     "artist": "Vance Joy",
@@ -1723,6 +1769,7 @@
       "Indie",
       "Pop"
     ],
+    "language": "english",
     "releaseYear": 2013,
     "instrument": "ukulele",
     "tuning": "Standard Ukulele (G C E A)",
@@ -1749,7 +1796,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-stand-by-me",
+    "id": "stand-by-me",
     "slug": "stand-by-me",
     "title": "Stand By Me",
     "artist": "Ben E. King",
@@ -1757,6 +1804,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1785,7 +1833,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-the-beast-in-me",
+    "id": "the-beast-in-me",
     "slug": "the-beast-in-me",
     "title": "The Beast In Me",
     "artist": "Johnny Cash",
@@ -1795,6 +1843,7 @@
       "Classic Rock",
       "Country"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1823,7 +1872,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-the-long-and-winding-road",
+    "id": "the-long-and-winding-road",
     "slug": "the-long-and-winding-road",
     "title": "The Long And Winding Road",
     "artist": "The Beatles",
@@ -1831,6 +1880,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1863,7 +1913,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-the-sound-of-silence",
+    "id": "the-sound-of-silence",
     "slug": "the-sound-of-silence",
     "title": "The Sound Of Silence",
     "artist": "Simon & Garfunkel",
@@ -1873,6 +1923,7 @@
       "Folk",
       "Singer-Songwriter"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1900,7 +1951,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-the-wind",
+    "id": "the-wind",
     "slug": "the-wind",
     "title": "The Wind",
     "artist": "Cat Stevens (Yusuf Islam)",
@@ -1911,6 +1962,7 @@
       "Folk",
       "Singer-Songwriter"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B e)",
@@ -1941,7 +1993,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-tomake-female",
+    "id": "tomake-female",
     "slug": "tomake-female",
     "title": "Tomake (Female)",
     "artist": "Parineeta",
@@ -1950,6 +2002,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -1976,7 +2029,7 @@
     "category": "Ballad"
   },
   {
-    "id": "seed-tumi-jantei-paro-na",
+    "id": "tumi-jantei-paro-na",
     "slug": "tumi-jantei-paro-na",
     "title": "Tumi Jantei Paro Na",
     "artist": "Cheeni 2",
@@ -1985,6 +2038,7 @@
       "Bengali Modern",
       "Soundtrack"
     ],
+    "language": "bengali",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -2013,7 +2067,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-vincent",
+    "id": "vincent",
     "slug": "vincent",
     "title": "Vincent",
     "artist": "Don McLean",
@@ -2024,6 +2078,7 @@
       "Folk",
       "Singer-Songwriter"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -2058,7 +2113,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-what-a-wonderful-world",
+    "id": "what-a-wonderful-world",
     "slug": "what-a-wonderful-world",
     "title": "What A Wonderful World",
     "artist": "Louis Armstrong",
@@ -2067,6 +2122,7 @@
       "Classic Rock",
       "Jazz"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -2100,7 +2156,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-yellow-submarine",
+    "id": "yellow-submarine",
     "slug": "yellow-submarine",
     "title": "Yellow Submarine",
     "artist": "The Beatles",
@@ -2108,6 +2164,7 @@
       "Acoustic",
       "Classic Rock"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (Eb Ab Db Gb Bb Eb)",
@@ -2135,7 +2192,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-yesterday",
+    "id": "yesterday",
     "slug": "yesterday",
     "title": "Yesterday",
     "artist": "The Beatles",
@@ -2144,6 +2201,7 @@
       "Classic Rock",
       "Fingerstyle"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -2178,7 +2236,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-you-are-my-sunshine",
+    "id": "you-are-my-sunshine",
     "slug": "you-are-my-sunshine",
     "title": "You Are My Sunshine",
     "artist": "Johnny Cash",
@@ -2188,6 +2246,7 @@
       "Classic Rock",
       "Country"
     ],
+    "language": "english",
     "releaseYear": null,
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
@@ -2215,7 +2274,7 @@
     "category": "Acoustic"
   },
   {
-    "id": "seed-husn",
+    "id": "husn",
     "slug": "husn",
     "title": "Husn",
     "artist": "Anuv Jain",
@@ -2228,6 +2287,7 @@
       "Singer-Songwriter",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -2255,7 +2315,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tu-aisa-kaise-hai",
+    "id": "tu-aisa-kaise-hai",
     "slug": "tu-aisa-kaise-hai",
     "title": "Tu Aisa Kaise Hai",
     "artist": "Osho Jain",
@@ -2267,6 +2327,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2291,7 +2352,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-musafir",
+    "id": "musafir",
     "slug": "musafir",
     "title": "Musafir",
     "artist": "Arijit Anand",
@@ -2303,6 +2364,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2331,7 +2393,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kyon",
+    "id": "kyon",
     "slug": "kyon",
     "title": "Kyon",
     "artist": "Misc Soundtrack",
@@ -2343,6 +2405,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2370,7 +2433,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-bawara-mann",
+    "id": "bawara-mann",
     "slug": "bawara-mann",
     "title": "Bawara Mann",
     "artist": "Misc Soundtrack",
@@ -2382,6 +2445,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -2410,7 +2474,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-thirteen-sad-farewells",
+    "id": "thirteen-sad-farewells",
     "slug": "thirteen-sad-farewells",
     "title": "Thirteen Sad Farewells",
     "artist": "Stu Larsen",
@@ -2422,6 +2486,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 5,
@@ -2447,7 +2512,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-fall-into-me",
+    "id": "fall-into-me",
     "slug": "fall-into-me",
     "title": "Fall Into Me",
     "artist": "Forest Blakk",
@@ -2459,6 +2524,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -2486,7 +2552,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ocean",
+    "id": "ocean",
     "slug": "ocean",
     "title": "Ocean",
     "artist": "Anuv Jain",
@@ -2498,6 +2564,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "G C E A",
     "capo": 3,
@@ -2528,7 +2595,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-alag-aasmaan",
+    "id": "alag-aasmaan",
     "slug": "alag-aasmaan",
     "title": "Alag Aasmaan",
     "artist": "Anuv Jain",
@@ -2541,6 +2608,7 @@
       "Singer-Songwriter",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 6,
@@ -2569,7 +2637,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-rivers-and-roads",
+    "id": "rivers-and-roads",
     "slug": "rivers-and-roads",
     "title": "Rivers And Roads",
     "artist": "The Head and the Heart",
@@ -2582,6 +2650,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2606,7 +2675,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-demons",
+    "id": "demons",
     "slug": "demons",
     "title": "Demons",
     "artist": "Imagine Dragons",
@@ -2618,6 +2687,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -2643,7 +2713,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-riha",
+    "id": "riha",
     "slug": "riha",
     "title": "Riha",
     "artist": "Anuv Jain",
@@ -2655,6 +2725,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -2682,7 +2753,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-moving-on",
+    "id": "moving-on",
     "slug": "moving-on",
     "title": "Moving On",
     "artist": "Kodaline",
@@ -2694,6 +2765,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2722,7 +2794,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-hallelujah",
+    "id": "hallelujah",
     "slug": "hallelujah",
     "title": "Hallelujah",
     "artist": "Jeff Buckley",
@@ -2735,6 +2807,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -2761,7 +2834,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-will-follow-you-into-the-dark",
+    "id": "i-will-follow-you-into-the-dark",
     "slug": "i-will-follow-you-into-the-dark",
     "title": "I Will Follow You Into The Dark",
     "artist": "Death Cab for Cutie",
@@ -2773,6 +2846,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -2804,7 +2878,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-hey-there-delilah",
+    "id": "hey-there-delilah",
     "slug": "hey-there-delilah",
     "title": "Hey There Delilah",
     "artist": "Plain White T's",
@@ -2817,6 +2891,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -2843,7 +2918,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-all-of-me",
+    "id": "all-of-me",
     "slug": "all-of-me",
     "title": "All Of Me",
     "artist": "John Legend",
@@ -2855,6 +2930,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -2887,7 +2963,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-say-you-wont-let-go",
+    "id": "say-you-wont-let-go",
     "slug": "say-you-wont-let-go",
     "title": "Say You Wont Let Go",
     "artist": "James Arthur",
@@ -2899,6 +2975,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -2924,7 +3001,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-hey-soul-sister",
+    "id": "hey-soul-sister",
     "slug": "hey-soul-sister",
     "title": "Hey Soul Sister",
     "artist": "Train",
@@ -2936,6 +3013,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -2962,7 +3040,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-someone-you-loved",
+    "id": "someone-you-loved",
     "slug": "someone-you-loved",
     "title": "Someone You Loved",
     "artist": "Lewis Capaldi",
@@ -2974,6 +3052,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3000,7 +3079,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-wake-me-up",
+    "id": "wake-me-up",
     "slug": "wake-me-up",
     "title": "Wake Me Up",
     "artist": "Avicii",
@@ -3012,6 +3091,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3038,7 +3118,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-just-try",
+    "id": "just-try",
     "slug": "just-try",
     "title": "Just Try",
     "artist": "Mason Jennings",
@@ -3050,6 +3130,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Half-Step Down",
     "capo": 0,
@@ -3078,7 +3159,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-wont-give-up",
+    "id": "i-wont-give-up",
     "slug": "i-wont-give-up",
     "title": "I Wont Give Up",
     "artist": "Jason Mraz",
@@ -3090,6 +3171,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -3120,7 +3202,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-all-i-want",
+    "id": "all-i-want",
     "slug": "all-i-want",
     "title": "All I Want",
     "artist": "Kodaline",
@@ -3132,6 +3214,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -3159,7 +3242,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-stay-with-me",
+    "id": "stay-with-me",
     "slug": "stay-with-me",
     "title": "Stay With Me",
     "artist": "Sam Smith",
@@ -3171,6 +3254,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3197,7 +3281,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-let-your-heart-hold-fast",
+    "id": "let-your-heart-hold-fast",
     "slug": "let-your-heart-hold-fast",
     "title": "Let Your Heart Hold Fast",
     "artist": "Fort Atlantic",
@@ -3210,6 +3294,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3237,7 +3322,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-a-thousand-years",
+    "id": "a-thousand-years",
     "slug": "a-thousand-years",
     "title": "A Thousand Years",
     "artist": "Christina Perri",
@@ -3249,6 +3334,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -3273,7 +3359,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-aankhon-se-batana",
+    "id": "aankhon-se-batana",
     "slug": "aankhon-se-batana",
     "title": "Aankhon Se Batana",
     "artist": "Dikshant",
@@ -3285,6 +3371,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -3310,7 +3397,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kola",
+    "id": "kola",
     "slug": "kola",
     "title": "Kola",
     "artist": "Damien Jurado",
@@ -3322,6 +3409,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 4,
@@ -3348,7 +3436,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-saawali-si-raat",
+    "id": "saawali-si-raat",
     "slug": "saawali-si-raat",
     "title": "Saawali Si Raat",
     "artist": "Misc Soundtrack",
@@ -3360,6 +3448,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3385,7 +3474,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-baarishein",
+    "id": "baarishein",
     "slug": "baarishein",
     "title": "Baarishein",
     "artist": "Anuv Jain",
@@ -3397,6 +3486,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3423,7 +3513,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-phir-le-aya-dil",
+    "id": "phir-le-aya-dil",
     "slug": "phir-le-aya-dil",
     "title": "Phir Le Aya Dil",
     "artist": "Misc Soundtrack",
@@ -3435,6 +3525,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3460,7 +3551,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tum-se-hi",
+    "id": "tum-se-hi",
     "slug": "tum-se-hi",
     "title": "Tum Se Hi",
     "artist": "Misc Soundtrack",
@@ -3472,6 +3563,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3497,7 +3589,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-subhanallah",
+    "id": "subhanallah",
     "slug": "subhanallah",
     "title": "Subhanallah",
     "artist": "Misc Soundtrack",
@@ -3509,6 +3601,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3535,7 +3628,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-main-rahoon-ya-na-rahoon",
+    "id": "main-rahoon-ya-na-rahoon",
     "slug": "main-rahoon-ya-na-rahoon",
     "title": "Main Rahoon Ya Na Rahoon",
     "artist": "Armaan Malik",
@@ -3547,6 +3640,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3575,7 +3669,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-aise-kyun",
+    "id": "aise-kyun",
     "slug": "aise-kyun",
     "title": "Aise Kyun",
     "artist": "Misc Television",
@@ -3587,6 +3681,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3614,7 +3709,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-mera-mann-kehne-laga",
+    "id": "mera-mann-kehne-laga",
     "slug": "mera-mann-kehne-laga",
     "title": "Mera Mann Kehne Laga",
     "artist": "Misc Soundtrack",
@@ -3626,6 +3721,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3651,7 +3747,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-lag-ja-gale",
+    "id": "lag-ja-gale",
     "slug": "lag-ja-gale",
     "title": "Lag Ja Gale",
     "artist": "Misc Soundtrack",
@@ -3663,6 +3759,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3689,7 +3786,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-perfect",
+    "id": "perfect",
     "slug": "perfect",
     "title": "Perfect",
     "artist": "Ed Sheeran",
@@ -3701,6 +3798,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3734,7 +3832,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-at-my-worst",
+    "id": "at-my-worst",
     "slug": "at-my-worst",
     "title": "At My Worst",
     "artist": "Pink Sweat$",
@@ -3746,6 +3844,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3771,7 +3870,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-until-i-found-you",
+    "id": "until-i-found-you",
     "slug": "until-i-found-you",
     "title": "Until I Found You",
     "artist": "Stephen Sanchez",
@@ -3783,6 +3882,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -3811,7 +3911,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-christmas-lights",
+    "id": "christmas-lights",
     "slug": "christmas-lights",
     "title": "Christmas Lights",
     "artist": "Zach Seabaugh",
@@ -3823,6 +3923,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -3848,7 +3949,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-girl-in-a-coffee-shop",
+    "id": "girl-in-a-coffee-shop",
     "slug": "girl-in-a-coffee-shop",
     "title": "Girl In A Coffee Shop",
     "artist": "Zach Seabaugh",
@@ -3860,6 +3961,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -3885,7 +3987,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-if-the-world-was-ending",
+    "id": "if-the-world-was-ending",
     "slug": "if-the-world-was-ending",
     "title": "If The World Was Ending",
     "artist": "JP Saxe",
@@ -3897,6 +3999,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3923,7 +4026,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tenerife-sea",
+    "id": "tenerife-sea",
     "slug": "tenerife-sea",
     "title": "Tenerife Sea",
     "artist": "Ed Sheeran",
@@ -3935,6 +4038,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -3961,7 +4065,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-book-of-love",
+    "id": "the-book-of-love",
     "slug": "the-book-of-love",
     "title": "The Book Of Love",
     "artist": "Peter Gabriel",
@@ -3973,6 +4077,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -4000,7 +4105,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-photograph",
+    "id": "photograph",
     "slug": "photograph",
     "title": "Photograph",
     "artist": "Ed Sheeran",
@@ -4012,6 +4117,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -4038,7 +4144,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-dont-wanna-know",
+    "id": "i-dont-wanna-know",
     "slug": "i-dont-wanna-know",
     "title": "I Dont Wanna Know",
     "artist": "Goldhouse",
@@ -4050,6 +4156,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -4075,7 +4182,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-co2",
+    "id": "co2",
     "slug": "co2",
     "title": "Co2",
     "artist": "Prateek Kuhad",
@@ -4087,6 +4194,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -4113,7 +4221,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-dil-mere",
+    "id": "dil-mere",
     "slug": "dil-mere",
     "title": "Dil Mere",
     "artist": "The Local Train",
@@ -4125,6 +4233,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -4150,7 +4259,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tu-jaane-na",
+    "id": "tu-jaane-na",
     "slug": "tu-jaane-na",
     "title": "Tu Jaane Na",
     "artist": "Misc Soundtrack",
@@ -4162,6 +4271,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4188,7 +4298,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-somewhere-only-we-know",
+    "id": "somewhere-only-we-know",
     "slug": "somewhere-only-we-know",
     "title": "Somewhere Only We Know",
     "artist": "Keane",
@@ -4200,6 +4310,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4230,7 +4341,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-100-words",
+    "id": "100-words",
     "slug": "100-words",
     "title": "100 Words",
     "artist": "Prateek Kuhad",
@@ -4243,6 +4354,7 @@
       "Singer-Songwriter",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -4269,7 +4381,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-100-words-2",
+    "id": "100-words-2",
     "slug": "100-words-2",
     "title": "100 Words",
     "artist": "Prateek Kuhad",
@@ -4281,6 +4393,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -4308,7 +4421,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-choo-lo",
+    "id": "choo-lo",
     "slug": "choo-lo",
     "title": "Choo Lo",
     "artist": "The Local Train",
@@ -4320,6 +4433,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4349,7 +4463,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-good-to-be",
+    "id": "good-to-be",
     "slug": "good-to-be",
     "title": "Good To Be",
     "artist": "Mark Ambor",
@@ -4361,6 +4475,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -4387,7 +4502,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-journey-song",
+    "id": "journey-song",
     "slug": "journey-song",
     "title": "Journey Song",
     "artist": "Misc Soundtrack",
@@ -4399,6 +4514,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -4426,7 +4542,7 @@
     "updatedAt": "2026-11-10T20:10:12.339Z"
   },
   {
-    "id": "seed-moh-moh-ke-dhaage-male",
+    "id": "moh-moh-ke-dhaage-male",
     "slug": "moh-moh-ke-dhaage-male",
     "title": "Moh Moh Ke Dhaage Male",
     "artist": "Misc Soundtrack",
@@ -4438,6 +4554,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4464,7 +4581,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-madhubala",
+    "id": "madhubala",
     "slug": "madhubala",
     "title": "Madhubala",
     "artist": "Amit Trivedi",
@@ -4476,6 +4593,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4503,7 +4621,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-piyu-bole",
+    "id": "piyu-bole",
     "slug": "piyu-bole",
     "title": "Piyu Bole",
     "artist": "Misc Soundtrack",
@@ -4515,6 +4633,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4539,7 +4658,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-pal-pal-har-pal",
+    "id": "pal-pal-har-pal",
     "slug": "pal-pal-har-pal",
     "title": "Pal Pal Har Pal",
     "artist": "Sonu Nigam",
@@ -4551,6 +4670,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4578,7 +4698,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-nights",
+    "id": "the-nights",
     "slug": "the-nights",
     "title": "The Nights",
     "artist": "Avicii",
@@ -4590,6 +4710,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 6,
@@ -4616,7 +4737,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chaand-baaliyan",
+    "id": "chaand-baaliyan",
     "slug": "chaand-baaliyan",
     "title": "Chaand Baaliyan",
     "artist": "Aditya A",
@@ -4628,6 +4749,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -4652,7 +4774,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-khayaal",
+    "id": "khayaal",
     "slug": "khayaal",
     "title": "Khayaal",
     "artist": "Arijit Anand",
@@ -4664,6 +4786,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -4691,7 +4814,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-my-stupid-heart",
+    "id": "my-stupid-heart",
     "slug": "my-stupid-heart",
     "title": "My Stupid Heart",
     "artist": "Walk off the Earth",
@@ -4703,6 +4826,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4729,7 +4853,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-afterglow",
+    "id": "afterglow",
     "slug": "afterglow",
     "title": "Afterglow",
     "artist": "Ed Sheeran",
@@ -4741,6 +4865,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -4767,7 +4892,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kahaan-ho-tum",
+    "id": "kahaan-ho-tum",
     "slug": "kahaan-ho-tum",
     "title": "Kahaan Ho Tum",
     "artist": "Misc Television",
@@ -4779,6 +4904,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -4806,7 +4932,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ophelia",
+    "id": "ophelia",
     "slug": "ophelia",
     "title": "Ophelia",
     "artist": "The Lumineers",
@@ -4818,6 +4944,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4843,7 +4970,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-belong-together",
+    "id": "belong-together",
     "slug": "belong-together",
     "title": "Belong Together",
     "artist": "Mark Ambor",
@@ -4855,6 +4982,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4881,7 +5009,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-sham",
+    "id": "sham",
     "slug": "sham",
     "title": "Sham",
     "artist": "Amit Trivedi",
@@ -4894,6 +5022,7 @@
       "Singer-Songwriter",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -4925,7 +5054,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-iktara",
+    "id": "iktara",
     "slug": "iktara",
     "title": "Iktara",
     "artist": "Misc Soundtrack",
@@ -4937,6 +5066,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -4961,7 +5091,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-amar-ekla-akash",
+    "id": "amar-ekla-akash",
     "slug": "amar-ekla-akash",
     "title": "Amar Ekla Akash",
     "artist": "Sandipon Roy",
@@ -4973,6 +5103,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 0,
@@ -4999,7 +5130,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-museum-of-flight",
+    "id": "museum-of-flight",
     "slug": "museum-of-flight",
     "title": "Museum Of Flight",
     "artist": "Damien Jurado",
@@ -5011,6 +5142,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -5035,7 +5167,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-zehnaseeb",
+    "id": "zehnaseeb",
     "slug": "zehnaseeb",
     "title": "Zehnaseeb",
     "artist": "Misc Soundtrack",
@@ -5047,6 +5179,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 0,
@@ -5074,7 +5207,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-counting-stars",
+    "id": "counting-stars",
     "slug": "counting-stars",
     "title": "Counting Stars",
     "artist": "OneRepublic",
@@ -5087,6 +5220,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -5117,7 +5251,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-took-a-pill-in-ibiza",
+    "id": "i-took-a-pill-in-ibiza",
     "slug": "i-took-a-pill-in-ibiza",
     "title": "I Took A Pill In Ibiza",
     "artist": "Mike Posner",
@@ -5130,6 +5264,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -5157,7 +5292,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-what-would-i-do-without-you",
+    "id": "what-would-i-do-without-you",
     "slug": "what-would-i-do-without-you",
     "title": "What Would I Do Without You",
     "artist": "Drew Holcomb and The Neighbors",
@@ -5169,6 +5304,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 3,
@@ -5198,7 +5334,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-we-rule-the-school",
+    "id": "we-rule-the-school",
     "slug": "we-rule-the-school",
     "title": "We Rule The School",
     "artist": "Belle and Sebastian",
@@ -5210,6 +5346,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 1,
@@ -5236,7 +5373,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-wolven-storm-priscillas-song",
+    "id": "the-wolven-storm-priscillas-song",
     "slug": "the-wolven-storm-priscillas-song",
     "title": "The Wolven Storm Priscillas Song",
     "artist": "Misc Computer Games",
@@ -5248,6 +5385,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5274,7 +5412,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ekbar-bol",
+    "id": "ekbar-bol",
     "slug": "ekbar-bol",
     "title": "Ekbar Bol",
     "artist": "Misc Soundtrack",
@@ -5286,6 +5424,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5313,7 +5452,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-londons-song",
+    "id": "londons-song",
     "slug": "londons-song",
     "title": "Londons Song",
     "artist": "Matt Hartke",
@@ -5325,6 +5464,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5352,7 +5492,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-along-the-way",
+    "id": "along-the-way",
     "slug": "along-the-way",
     "title": "Along The Way",
     "artist": "The Hunts",
@@ -5364,6 +5504,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5388,7 +5529,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-bondhu-chol",
+    "id": "bondhu-chol",
     "slug": "bondhu-chol",
     "title": "Bondhu Chol",
     "artist": "Misc Soundtrack",
@@ -5400,6 +5541,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5429,7 +5571,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-am-not-who-i-was",
+    "id": "i-am-not-who-i-was",
     "slug": "i-am-not-who-i-was",
     "title": "I Am Not Who I Was",
     "artist": "Chance Peña",
@@ -5441,6 +5583,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5465,7 +5608,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ghodey-pe-sawaar",
+    "id": "ghodey-pe-sawaar",
     "slug": "ghodey-pe-sawaar",
     "title": "Ghodey Pe Sawaar",
     "artist": "Misc Soundtrack",
@@ -5477,6 +5620,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -5502,7 +5646,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ilahi-reprise",
+    "id": "ilahi-reprise",
     "slug": "ilahi-reprise",
     "title": "Ilahi Reprise",
     "artist": "Misc Soundtrack",
@@ -5514,6 +5658,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5539,7 +5684,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-on-the-road-again",
+    "id": "on-the-road-again",
     "slug": "on-the-road-again",
     "title": "On The Road Again",
     "artist": "Willie Nelson",
@@ -5552,6 +5697,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5581,7 +5727,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-i-wont-give-up-2",
+    "id": "i-wont-give-up-2",
     "slug": "i-wont-give-up-2",
     "title": "I Wont Give Up",
     "artist": "Jason Mraz",
@@ -5593,6 +5739,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -5622,7 +5769,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-benche-thakar-gaan",
+    "id": "benche-thakar-gaan",
     "slug": "benche-thakar-gaan",
     "title": "Benche Thakar Gaan",
     "artist": "Misc Soundtrack",
@@ -5635,6 +5782,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5666,7 +5814,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-aashiyan",
+    "id": "aashiyan",
     "slug": "aashiyan",
     "title": "Aashiyan",
     "artist": "Misc Soundtrack",
@@ -5678,6 +5826,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -5705,7 +5854,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-class-room",
+    "id": "class-room",
     "slug": "class-room",
     "title": "Class Room",
     "artist": "Misc Soundtrack",
@@ -5717,6 +5866,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 10,
@@ -5743,7 +5893,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-shut-up-and-dance",
+    "id": "shut-up-and-dance",
     "slug": "shut-up-and-dance",
     "title": "Shut Up And Dance",
     "artist": "WALK THE MOON",
@@ -5755,6 +5905,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 6,
@@ -5781,7 +5932,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-on-top-of-the-world",
+    "id": "on-top-of-the-world",
     "slug": "on-top-of-the-world",
     "title": "On Top Of The World",
     "artist": "Imagine Dragons",
@@ -5793,6 +5944,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -5818,7 +5970,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-a-team",
+    "id": "the-a-team",
     "slug": "the-a-team",
     "title": "The A Team",
     "artist": "Ed Sheeran",
@@ -5830,6 +5982,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -5858,7 +6011,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-marry-you",
+    "id": "marry-you",
     "slug": "marry-you",
     "title": "Marry You",
     "artist": "Bruno Mars",
@@ -5870,6 +6023,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -5894,7 +6048,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-aguner-porosh-moni",
+    "id": "aguner-porosh-moni",
     "slug": "aguner-porosh-moni",
     "title": "Aguner Porosh Moni",
     "artist": "Rabindranath Tagore",
@@ -5906,6 +6060,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 4,
@@ -5933,7 +6088,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-wake-me-up-when-september-ends",
+    "id": "wake-me-up-when-september-ends",
     "slug": "wake-me-up-when-september-ends",
     "title": "Wake Me Up When September Ends",
     "artist": "Green Day",
@@ -5946,6 +6101,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -5979,7 +6135,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-heavy-hours",
+    "id": "heavy-hours",
     "slug": "heavy-hours",
     "title": "Heavy Hours",
     "artist": "Crooked Fingers",
@@ -5992,6 +6148,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6018,7 +6175,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-hero",
+    "id": "hero",
     "slug": "hero",
     "title": "Hero",
     "artist": "Family of the Year",
@@ -6030,6 +6187,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6058,7 +6216,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kabhi-kabhi-aditi",
+    "id": "kabhi-kabhi-aditi",
     "slug": "kabhi-kabhi-aditi",
     "title": "Kabhi Kabhi Aditi",
     "artist": "Misc Soundtrack",
@@ -6070,6 +6228,7 @@
       "Acoustic",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -6096,7 +6255,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-batein-kuchh-ankahee-si",
+    "id": "batein-kuchh-ankahee-si",
     "slug": "batein-kuchh-ankahee-si",
     "title": "Batein Kuchh Ankahee Si",
     "artist": "Misc Soundtrack",
@@ -6108,6 +6267,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6136,7 +6296,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-end-of-the-innocence",
+    "id": "the-end-of-the-innocence",
     "slug": "the-end-of-the-innocence",
     "title": "The End Of The Innocence",
     "artist": "Don Henley",
@@ -6148,6 +6308,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -6173,7 +6334,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tera-hone-laga-hoon",
+    "id": "tera-hone-laga-hoon",
     "slug": "tera-hone-laga-hoon",
     "title": "Tera Hone Laga Hoon",
     "artist": "Misc Soundtrack",
@@ -6185,6 +6346,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -6210,7 +6372,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-seorita",
+    "id": "seorita",
     "slug": "seorita",
     "title": "Señorita",
     "artist": "Shawn Mendes",
@@ -6223,6 +6385,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6251,7 +6414,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-lemon-tree",
+    "id": "lemon-tree",
     "slug": "lemon-tree",
     "title": "Lemon Tree",
     "artist": "Fool's Garden",
@@ -6263,6 +6426,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 8,
@@ -6294,7 +6458,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-wildflowers",
+    "id": "wildflowers",
     "slug": "wildflowers",
     "title": "Wildflowers",
     "artist": "Tom Petty",
@@ -6306,6 +6470,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -6336,7 +6501,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-another-love",
+    "id": "another-love",
     "slug": "another-love",
     "title": "Another Love",
     "artist": "Tom Odell",
@@ -6348,6 +6513,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6374,7 +6540,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-blame-it-on-me",
+    "id": "blame-it-on-me",
     "slug": "blame-it-on-me",
     "title": "Blame It On Me",
     "artist": "George Ezra",
@@ -6386,6 +6552,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -6412,7 +6579,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-shallow",
+    "id": "shallow",
     "slug": "shallow",
     "title": "Shallow",
     "artist": "Misc Soundtrack",
@@ -6425,6 +6592,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6457,7 +6625,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-blue-eyes-crying-in-the-rain",
+    "id": "blue-eyes-crying-in-the-rain",
     "slug": "blue-eyes-crying-in-the-rain",
     "title": "Blue Eyes Crying In The Rain",
     "artist": "Willie Nelson",
@@ -6469,6 +6637,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -6494,7 +6663,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-you-were-born",
+    "id": "you-were-born",
     "slug": "you-were-born",
     "title": "You Were Born",
     "artist": "Cloud Cult",
@@ -6506,6 +6675,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 7,
@@ -6530,7 +6700,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-maana-ke-hum-yaar-nahin",
+    "id": "maana-ke-hum-yaar-nahin",
     "slug": "maana-ke-hum-yaar-nahin",
     "title": "Maana Ke Hum Yaar Nahin",
     "artist": "Misc Soundtrack",
@@ -6542,6 +6712,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -6568,7 +6739,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-aaoge-jab-tum",
+    "id": "aaoge-jab-tum",
     "slug": "aaoge-jab-tum",
     "title": "Aaoge Jab Tum",
     "artist": "Misc Soundtrack",
@@ -6580,6 +6751,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6605,7 +6777,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-main-rang-sharbaton-ka",
+    "id": "main-rang-sharbaton-ka",
     "slug": "main-rang-sharbaton-ka",
     "title": "Main Rang Sharbaton Ka",
     "artist": "Misc Soundtrack",
@@ -6617,6 +6789,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6643,7 +6816,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-you-are-the-reason",
+    "id": "you-are-the-reason",
     "slug": "you-are-the-reason",
     "title": "You Are The Reason",
     "artist": "Calum Scott",
@@ -6655,6 +6828,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -6682,7 +6856,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-rhythm-of-love",
+    "id": "rhythm-of-love",
     "slug": "rhythm-of-love",
     "title": "Rhythm Of Love",
     "artist": "Plain White T's",
@@ -6694,6 +6868,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -6722,7 +6897,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-boba-tunnel",
+    "id": "boba-tunnel",
     "slug": "boba-tunnel",
     "title": "Boba Tunnel",
     "artist": "Misc Soundtrack",
@@ -6734,6 +6909,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6760,7 +6936,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tumi-jaake-bhalobaso-female",
+    "id": "tumi-jaake-bhalobaso-female",
     "slug": "tumi-jaake-bhalobaso-female",
     "title": "Tumi Jaake Bhalobaso Female",
     "artist": "Misc Soundtrack",
@@ -6772,6 +6948,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6799,7 +6976,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tomake-chuye-dilam-male",
+    "id": "tomake-chuye-dilam-male",
     "slug": "tomake-chuye-dilam-male",
     "title": "Tomake Chuye Dilam Male",
     "artist": "Misc Soundtrack",
@@ -6811,6 +6988,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6841,7 +7019,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-mon-kyamoner-jonmodin",
+    "id": "mon-kyamoner-jonmodin",
     "slug": "mon-kyamoner-jonmodin",
     "title": "Mon Kyamoner Jonmodin",
     "artist": "Ranajoy Bhattacharjee",
@@ -6853,6 +7031,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6880,7 +7059,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-abar-phire-ele",
+    "id": "abar-phire-ele",
     "slug": "abar-phire-ele",
     "title": "Abar Phire Ele",
     "artist": "Misc Soundtrack",
@@ -6892,6 +7071,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6919,7 +7099,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tor-sathe",
+    "id": "tor-sathe",
     "slug": "tor-sathe",
     "title": "Tor Sathe",
     "artist": "Misc Soundtrack",
@@ -6931,6 +7111,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6956,7 +7137,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-bhule-jeo",
+    "id": "bhule-jeo",
     "slug": "bhule-jeo",
     "title": "Bhule Jeo",
     "artist": "Misc Soundtrack",
@@ -6968,6 +7149,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -6993,7 +7175,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kal-shara-raat",
+    "id": "kal-shara-raat",
     "slug": "kal-shara-raat",
     "title": "Kal Shara Raat কাল সারা রাত",
     "artist": "Misc Soundtrack",
@@ -7005,6 +7187,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7032,7 +7215,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-oboseshe",
+    "id": "oboseshe",
     "slug": "oboseshe",
     "title": "Oboseshe",
     "artist": "Misc Soundtrack",
@@ -7044,6 +7227,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7071,7 +7255,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-amake-amar-moto-thakte-dao",
+    "id": "amake-amar-moto-thakte-dao",
     "slug": "amake-amar-moto-thakte-dao",
     "title": "Amake Amar Moto Thakte Dao",
     "artist": "Misc Soundtrack",
@@ -7083,6 +7267,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7113,7 +7298,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chol-rastay-saji-tram-line",
+    "id": "chol-rastay-saji-tram-line",
     "slug": "chol-rastay-saji-tram-line",
     "title": "Chol Rastay Saji Tram Line",
     "artist": "Misc Soundtrack",
@@ -7125,6 +7310,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7153,7 +7339,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ure-jaak",
+    "id": "ure-jaak",
     "slug": "ure-jaak",
     "title": "Ure Jaak",
     "artist": "Misc Soundtrack",
@@ -7165,6 +7351,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7193,7 +7380,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-like-my-father",
+    "id": "like-my-father",
     "slug": "like-my-father",
     "title": "Like My Father",
     "artist": "Jax",
@@ -7205,6 +7392,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7233,7 +7421,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-falling-like-the-stars",
+    "id": "falling-like-the-stars",
     "slug": "falling-like-the-stars",
     "title": "Falling Like The Stars",
     "artist": "James Arthur",
@@ -7246,6 +7434,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -7274,7 +7463,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-way-i-love-you",
+    "id": "the-way-i-love-you",
     "slug": "the-way-i-love-you",
     "title": "The Way I Love You",
     "artist": "yaeow & Neptune",
@@ -7286,6 +7475,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7312,7 +7502,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-will-you-remember-me",
+    "id": "will-you-remember-me",
     "slug": "will-you-remember-me",
     "title": "Will You Remember Me",
     "artist": "The Milk Carton Kids",
@@ -7324,6 +7514,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -7352,7 +7543,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-rewrite-the-stars",
+    "id": "rewrite-the-stars",
     "slug": "rewrite-the-stars",
     "title": "Rewrite The Stars",
     "artist": "Misc Soundtrack",
@@ -7364,6 +7555,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -7393,7 +7585,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-how-do-i-say-goodbye",
+    "id": "how-do-i-say-goodbye",
     "slug": "how-do-i-say-goodbye",
     "title": "How Do I Say Goodbye",
     "artist": "Dean Lewis",
@@ -7405,6 +7597,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -7433,7 +7626,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-iraaday",
+    "id": "iraaday",
     "slug": "iraaday",
     "title": "Iraaday",
     "artist": "Rovalio",
@@ -7445,6 +7638,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -7470,7 +7664,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-jao-pakhi",
+    "id": "jao-pakhi",
     "slug": "jao-pakhi",
     "title": "Jao Pakhi",
     "artist": "Misc Soundtrack",
@@ -7482,6 +7676,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7509,7 +7704,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ishita",
+    "id": "ishita",
     "slug": "ishita",
     "title": "Ishita",
     "artist": "Rishi Panda",
@@ -7521,6 +7716,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7546,7 +7742,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-lamhey",
+    "id": "lamhey",
     "slug": "lamhey",
     "title": "Lamhey",
     "artist": "Anubha Bajaj",
@@ -7558,6 +7754,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7582,7 +7779,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-eita-tomar-gaan",
+    "id": "eita-tomar-gaan",
     "slug": "eita-tomar-gaan",
     "title": "Eita Tomar Gaan",
     "artist": "Chandrabindoo",
@@ -7594,6 +7791,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -7618,7 +7816,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-piya-o-re-piya",
+    "id": "piya-o-re-piya",
     "slug": "piya-o-re-piya",
     "title": "Piya O Re Piya",
     "artist": "Misc Soundtrack",
@@ -7630,6 +7828,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7655,7 +7854,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-farq-hai",
+    "id": "farq-hai",
     "slug": "farq-hai",
     "title": "Farq Hai",
     "artist": "Suzonn",
@@ -7667,6 +7866,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -7694,7 +7894,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-dream-song",
+    "id": "dream-song",
     "slug": "dream-song",
     "title": "Dream Song",
     "artist": "Shallow Alcove",
@@ -7706,6 +7906,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -7733,7 +7934,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kadam",
+    "id": "kadam",
     "slug": "kadam",
     "title": "Kadam",
     "artist": "Misc Soundtrack",
@@ -7745,6 +7946,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -7772,7 +7974,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tum-hi-ho",
+    "id": "tum-hi-ho",
     "slug": "tum-hi-ho",
     "title": "Tum Hi Ho",
     "artist": "Misc Soundtrack",
@@ -7785,6 +7987,7 @@
       "Soundtrack",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -7817,7 +8020,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chahun-main-ya-naa",
+    "id": "chahun-main-ya-naa",
     "slug": "chahun-main-ya-naa",
     "title": "Chahun Main Ya Naa",
     "artist": "Misc Soundtrack",
@@ -7829,6 +8032,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7857,7 +8061,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-sunn-raha-hai",
+    "id": "sunn-raha-hai",
     "slug": "sunn-raha-hai",
     "title": "Sunn Raha Hai",
     "artist": "Misc Soundtrack",
@@ -7870,6 +8074,7 @@
       "Soundtrack",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -7908,7 +8113,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-baarish-ka-asar",
+    "id": "baarish-ka-asar",
     "slug": "baarish-ka-asar",
     "title": "Baarish Ka Asar",
     "artist": "Twin Strings",
@@ -7920,6 +8125,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -7945,7 +8151,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-falling-slowly",
+    "id": "falling-slowly",
     "slug": "falling-slowly",
     "title": "Falling Slowly",
     "artist": "Glen Hansard",
@@ -7957,6 +8163,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -7986,7 +8193,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-falling-slowly-2",
+    "id": "falling-slowly-2",
     "slug": "falling-slowly-2",
     "title": "Falling Slowly",
     "artist": "Glen Hansard",
@@ -7998,6 +8205,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8027,7 +8235,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-im-yours",
+    "id": "im-yours",
     "slug": "im-yours",
     "title": "Im Yours",
     "artist": "Jason Mraz",
@@ -8039,6 +8247,7 @@
       "Folk",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Half-Step Down",
     "capo": 0,
@@ -8066,7 +8275,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-bolo-na",
+    "id": "bolo-na",
     "slug": "bolo-na",
     "title": "Bolo Na",
     "artist": "Misc Soundtrack",
@@ -8078,6 +8287,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8111,7 +8321,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chan-kitan",
+    "id": "chan-kitan",
     "slug": "chan-kitan",
     "title": "Chan Kitan",
     "artist": "Ali Sethi",
@@ -8123,6 +8333,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8147,7 +8358,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chor",
+    "id": "chor",
     "slug": "chor",
     "title": "Chor",
     "artist": "Justh",
@@ -8159,6 +8370,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -8183,7 +8395,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-nazm-nazm",
+    "id": "nazm-nazm",
     "slug": "nazm-nazm",
     "title": "Nazm Nazm",
     "artist": "Ayushmann Khurrana",
@@ -8196,6 +8408,7 @@
       "Soundtrack",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -8228,7 +8441,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-gaan-khuje-pai",
+    "id": "gaan-khuje-pai",
     "slug": "gaan-khuje-pai",
     "title": "Gaan Khuje Pai",
     "artist": "Rupankar Bagchi",
@@ -8240,6 +8453,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 0,
@@ -8265,7 +8479,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-little-do-you-know",
+    "id": "little-do-you-know",
     "slug": "little-do-you-know",
     "title": "Little Do You Know",
     "artist": "Alex & Sierra",
@@ -8277,6 +8491,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8303,7 +8518,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-pani-da-rang",
+    "id": "pani-da-rang",
     "slug": "pani-da-rang",
     "title": "Pani Da Rang",
     "artist": "Misc Soundtrack",
@@ -8316,6 +8531,7 @@
       "Soundtrack",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8344,7 +8560,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-khuda-jaane",
+    "id": "khuda-jaane",
     "slug": "khuda-jaane",
     "title": "Khuda Jaane",
     "artist": "Misc Soundtrack",
@@ -8356,6 +8572,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Half-Step Down",
     "capo": 0,
@@ -8386,7 +8603,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chupi-chupi-raat",
+    "id": "chupi-chupi-raat",
     "slug": "chupi-chupi-raat",
     "title": "Chupi Chupi Raat",
     "artist": "Misc Soundtrack",
@@ -8398,6 +8615,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8426,7 +8644,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tu-hai-kahaan",
+    "id": "tu-hai-kahaan",
     "slug": "tu-hai-kahaan",
     "title": "Tu Hai Kahaan",
     "artist": "Misc Soundtrack",
@@ -8438,6 +8656,7 @@
       "Ballad",
       "Soundtrack"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -8466,7 +8685,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-let-her-go",
+    "id": "let-her-go",
     "slug": "let-her-go",
     "title": "Let Her Go",
     "artist": "Passenger",
@@ -8479,6 +8698,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 7,
@@ -8509,7 +8729,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-yellow",
+    "id": "yellow",
     "slug": "yellow",
     "title": "Yellow",
     "artist": "Coldplay",
@@ -8521,6 +8741,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -8546,7 +8767,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-the-scientist",
+    "id": "the-scientist",
     "slug": "the-scientist",
     "title": "The Scientist",
     "artist": "Coldplay",
@@ -8558,6 +8779,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 3,
@@ -8592,7 +8814,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-barking-at-the-moon",
+    "id": "barking-at-the-moon",
     "slug": "barking-at-the-moon",
     "title": "Barking At The Moon",
     "artist": "Misc Cartoons",
@@ -8604,6 +8826,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8628,7 +8851,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-somebody-that-i-used-to-know",
+    "id": "somebody-that-i-used-to-know",
     "slug": "somebody-that-i-used-to-know",
     "title": "Somebody That I Used To Know",
     "artist": "Gotye",
@@ -8641,6 +8864,7 @@
       "Acoustic",
       "Fingerstyle"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 5,
@@ -8670,7 +8894,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-give-me-some-sunshine",
+    "id": "give-me-some-sunshine",
     "slug": "give-me-some-sunshine",
     "title": "Give Me Some Sunshine",
     "artist": "Misc Soundtrack",
@@ -8683,6 +8907,7 @@
       "Soundtrack",
       "Fingerstyle"
     ],
+    "language": "hindi",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8711,7 +8936,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-tor-jonyo",
+    "id": "tor-jonyo",
     "slug": "tor-jonyo",
     "title": "Tor Jonyo",
     "artist": "Misc Soundtrack",
@@ -8723,6 +8948,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8749,7 +8975,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-boulevard-of-broken-dreams",
+    "id": "boulevard-of-broken-dreams",
     "slug": "boulevard-of-broken-dreams",
     "title": "Boulevard Of Broken Dreams",
     "artist": "Green Day",
@@ -8761,6 +8987,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -8791,7 +9018,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-good-riddance-time-of-your-life",
+    "id": "good-riddance-time-of-your-life",
     "slug": "good-riddance-time-of-your-life",
     "title": "Good Riddance Time Of Your Life",
     "artist": "Green Day",
@@ -8803,6 +9030,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8829,7 +9057,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kiss-me-slowly",
+    "id": "kiss-me-slowly",
     "slug": "kiss-me-slowly",
     "title": "Kiss Me Slowly",
     "artist": "Parachute",
@@ -8841,6 +9069,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 2,
@@ -8867,7 +9096,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-kirameki",
+    "id": "kirameki",
     "slug": "kirameki",
     "title": "キラメキ Kirameki",
     "artist": "Wacci",
@@ -8879,6 +9108,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "misc",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -8906,7 +9136,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-moshader-chumu",
+    "id": "moshader-chumu",
     "slug": "moshader-chumu",
     "title": "Moshader Chumu",
     "artist": "Taalpatar Shepai",
@@ -8918,6 +9148,7 @@
       "Soundtrack",
       "Acoustic"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -8943,7 +9174,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-skyway",
+    "id": "skyway",
     "slug": "skyway",
     "title": "Skyway",
     "artist": "The Replacements",
@@ -8955,6 +9186,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard (E A D G B E)",
     "capo": 0,
@@ -8984,7 +9216,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-ho-hey",
+    "id": "ho-hey",
     "slug": "ho-hey",
     "title": "Ho Hey",
     "artist": "The Lumineers",
@@ -8996,6 +9228,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9021,7 +9254,7 @@
     "updatedAt": "2026-11-09T22:12:41.538174+00:00"
   },
   {
-    "id": "seed-chasing-cars",
+    "id": "chasing-cars",
     "slug": "chasing-cars",
     "title": "Chasing Cars",
     "artist": "Snow Patrol",
@@ -9034,6 +9267,7 @@
       "Acoustic",
       "Campfire"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9062,7 +9296,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-nandemonaiya",
+    "id": "nandemonaiya",
     "slug": "nandemonaiya",
     "title": "Nandemonaiya",
     "artist": "RADWIMPS",
@@ -9075,6 +9309,7 @@
       "Pop",
       "Acoustic"
     ],
+    "language": "misc",
     "instrument": "guitar",
     "tuning": "Half-Step Down",
     "capo": 0,
@@ -9115,7 +9350,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-save-it-for-a-rainy-day",
+    "id": "save-it-for-a-rainy-day",
     "slug": "save-it-for-a-rainy-day",
     "title": "Save It For A Rainy Day",
     "artist": "The Jayhawks",
@@ -9128,6 +9363,7 @@
       "Acoustic",
       "Rock"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 4,
@@ -9157,7 +9393,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-cleopatra-acoustic",
+    "id": "cleopatra-acoustic",
     "slug": "cleopatra-acoustic",
     "title": "Cleopatra (Acoustic)",
     "artist": "The Lumineers",
@@ -9170,6 +9406,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 1,
@@ -9195,7 +9432,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-have-you-ever-seen-the-rain",
+    "id": "have-you-ever-seen-the-rain",
     "slug": "have-you-ever-seen-the-rain",
     "title": "Have You Ever Seen The Rain",
     "artist": "Creedence Clearwater Revival",
@@ -9208,6 +9445,7 @@
       "Campfire",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9235,7 +9473,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-wicked-game",
+    "id": "wicked-game",
     "slug": "wicked-game",
     "title": "Wicked Game",
     "artist": "Chris Isaak",
@@ -9247,6 +9485,7 @@
       "Classic Rock",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9271,7 +9510,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-puff-the-magic-dragon",
+    "id": "puff-the-magic-dragon",
     "slug": "puff-the-magic-dragon",
     "title": "Puff The Magic Dragon",
     "artist": "Peter, Paul and Mary",
@@ -9284,6 +9523,7 @@
       "Acoustic",
       "Singer-Songwriter"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,
@@ -9313,7 +9553,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-alright",
+    "id": "alright",
     "slug": "alright",
     "title": "Alright",
     "artist": "Supergrass",
@@ -9325,6 +9565,7 @@
       "Alternative",
       "Acoustic"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9354,7 +9595,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-solo",
+    "id": "solo",
     "slug": "solo",
     "title": "Solo",
     "artist": "Myles Smith",
@@ -9367,6 +9608,7 @@
       "Acoustic",
       "Pop"
     ],
+    "language": "english",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 0,
@@ -9392,7 +9634,7 @@
     "updatedAt": "2026-11-09T22:19:00.261479+00:00"
   },
   {
-    "id": "seed-ami-ek-garib-premik-neela",
+    "id": "ami-ek-garib-premik-neela",
     "slug": "ami-ek-garib-premik-neela",
     "title": "Ami Ek Garib Premik Neela",
     "artist": "Argha Dev",
@@ -9404,6 +9646,7 @@
       "Acoustic",
       "Indie"
     ],
+    "language": "bengali",
     "instrument": "guitar",
     "tuning": "Standard",
     "capo": 2,

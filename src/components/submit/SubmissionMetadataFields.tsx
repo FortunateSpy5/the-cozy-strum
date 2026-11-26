@@ -1,4 +1,5 @@
 import React from 'react';
+import { SONG_LANGUAGES, LANGUAGE_LABELS, isSongLanguage } from '../../lib/language';
 import type { TabSubmissionInput } from '../../lib/firebase/submitService';
 import { CategorySelector } from './CategorySelector';
 import { MusicalTuningFields } from './MusicalTuningFields';
@@ -57,8 +58,8 @@ export const SubmissionMetadataFields = React.memo(function SubmissionMetadataFi
         </div>
       </div>
 
-      {/* Row 2: Album & Release Year */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {/* Row 2: Album, Release Year & Language */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
           <label htmlFor="tab-album" className="block text-xs font-semibold text-walnut uppercase tracking-wider mb-1">
             Album (Optional)
@@ -94,6 +95,24 @@ export const SubmissionMetadataFields = React.memo(function SubmissionMetadataFi
             }}
             className={inputClass}
           />
+        </div>
+
+        <div>
+          <label htmlFor="tab-language" className="block text-xs font-semibold text-walnut uppercase tracking-wider mb-1">
+            Language
+          </label>
+          <select
+            id="tab-language"
+            name="language"
+            value={input.language ?? ''}
+            onChange={(e) => onChange({ language: isSongLanguage(e.target.value) ? e.target.value : undefined })}
+            className={inputClass}
+          >
+            <option value="">Auto-detect from genres</option>
+            {SONG_LANGUAGES.map((lang) => (
+              <option key={lang} value={lang}>{LANGUAGE_LABELS[lang]}</option>
+            ))}
+          </select>
         </div>
       </div>
 

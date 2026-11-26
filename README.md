@@ -17,6 +17,9 @@ Part of the **Cozy Web Suite**:
 - **Google Auth & Personal Practice Ecosystem**: 1-click Google Sign-In with per-song memory (remembers user's custom Capo, Transposition offset, and Auto-scroll speed), custom setlist builder, and personal vault.
 - **Community Submission Studio (`/submit`)**: Submit guitar & ukulele tabs with 1-click **LRCLIB open-source synced lyrics** auto-fetch, live split-screen preview, and syntax validation.
 - **Admin Moderation & DMCA Portal (`/admin` & `/dmca`)**: Role-based admin console for approving community submissions and processing DMCA copyright takedown requests with full legal compliance.
+- **Browse by Language**: English, Hindi, Bengali, and Misc. chips on the Song Directory (`/explore?lang=bengali`), with live counts that follow your other filters.
+- **One-Tap Add to List**: Add any song to a setlist (or start a new one) right from the directory or the player. Works signed out too, saved in your browser.
+- **Phone-Friendly Player**: Chord-over-lyric lines wrap together on narrow screens so chords stay above the right words. The navigation menu and a compact practice dock with a "More" menu fit small screens.
 - **Dynamic SVG Chord Diagrams**: Instant fretboard diagrams for 6-string Guitar (`E A D G B e`) and 4-string Ukulele (`G C E A`), complete with finger numbers, nut indicators, barre arcs, and muted/open string markers.
 - **Deterministic Transposition & Capo Calculator**: Shift chords across all 12 chromatic semitones (`-11` to `+11`) with smart enharmonic spelling and slash chord support (`D/F#`).
 - **Screen Wake Lock Integration**: Automatically requests screen wake lock during practice so phone and laptop screens never dim mid-song.
@@ -107,8 +110,9 @@ npm run preview
 | `[` / `]` | Transpose Down / Up 1 Semitone |
 | `0` | Reset Transposition to Original Key |
 | `M` | Open / Close Metronome |
-| `C` | Toggle Single-Column $\leftrightarrow$ Two-Column Stage Mode |
+| `S` / `C` | Toggle Stacked $\leftrightarrow$ Side-by-Side Chords View |
 | `I` | Toggle Guitar $\leftrightarrow$ Ukulele Voicings |
+| `?` | Open the full shortcuts guide |
 | `Esc` | Close any active modal (Metronome) |
 
 ---

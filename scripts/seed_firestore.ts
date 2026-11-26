@@ -2,35 +2,10 @@ import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import fs from 'fs';
 import path from 'path';
+import type { CloudTab, SongCategory } from '../src/lib/firebase/types';
+import { toTabSummary } from '../src/lib/firebase/catalogSummary';
+import { toCompactEntry } from '../src/lib/firebase/directorySync';
 
-interface CloudTab {
-  id: string;
-  slug: string;
-  title: string;
-  artist: string;
-  album?: string;
-  releaseYear?: number;
-  category?: string;
-  categories: string[];
-  instrument: 'guitar' | 'ukulele';
-  tuning: string;
-  capo: number;
-  bpm?: number;
-  key?: string;
-  timeSignature?: string;
-  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
-  isFingerstyle: boolean;
-  content: string;
-  chordsUsed: string[];
-  authorUid: string;
-  authorName: string;
-  visibility: string;
-  status: string;
-  favoritesCount: number;
-  viewsCount: number;
-  createdAt: string;
-  updatedAt: string;
-}
 
 const serviceAccountPath = path.resolve('serviceAccountKey.json');
 if (!fs.existsSync(serviceAccountPath)) {
@@ -57,43 +32,6 @@ async function seedFirestore() {
   console.log(`Total Tabs to Upload: ${tabs.length}`);
   console.log(`======================================================\n`);
 
-  const categoryCounts: Record<string, number> = {};
-  const items: Record<string, any> = {};
-
-  for (const tab of tabs) {
-    items[tab.id] = {
-      id: tab.id,
-      slug: tab.slug,
-      title: tab.title,
-      artist: tab.artist,
-      album: tab.album || null,
-      releaseYear: tab.releaseYear || 2020,
-      category: tab.category || (tab.categories && tab.categories[0]) || 'Acoustic',
-      categories: tab.categories,
-      instrument: tab.instrument,
-      tuning: tab.tuning,
-      capo: tab.capo,
-      bpm: tab.bpm || 100,
-      key: tab.key || 'C',
-      timeSignature: tab.timeSignature || '4/4',
-      difficulty: tab.difficulty,
-      isFingerstyle: tab.isFingerstyle,
-      chordsUsed: tab.chordsUsed,
-      updatedAt: tab.updatedAt,
-    };
-
-    for (const cat of tab.categories) {
-      categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
-    }
-  }
-
-  const catalogIndex = {
-    updatedAt: new Date().toISOString(),
-    totalCount: tabs.length,
-    items,
-    categoryCounts,
-  };
-
   // Upload in chunks of 200 documents
   const CHUNK_SIZE = 200;
   for (let i = 0; i < tabs.length; i += CHUNK_SIZE) {
@@ -110,16 +48,38 @@ async function seedFirestore() {
     console.log(`✓ Batch committed successfully.`);
   }
 
-  // Upload catalog index
-  console.log(`\nUploading catalog summary to meta/catalog_index...`);
-  await db.collection('meta').doc('catalog_index').set(catalogIndex);
-  console.log(`✓ meta/catalog_index uploaded successfully!`);
+  // Rebuild both meta docs from EVERY approved public tab in Firestore (not just the bundled
+  // seed), so a reseed never drops community-approved songs from search or the catalog.
+  const liveSnap = await db.collection('tabs')
+    .where('status', '==', 'approved')
+    .where('visibility', '==', 'public')
+    .get();
+  const live = liveSnap.docs.map((d) => ({ ...(d.data() as CloudTab), id: d.id }));
 
-  // Upload ultra-compact song directory
-  const songDirDoc = JSON.parse(fs.readFileSync('src/lib/firebase/songDirectoryFallback.json', 'utf8'));
-  console.log(`\nUploading compact song directory to meta/song_directory...`);
+  const categoryCounts: Partial<Record<SongCategory, number>> = {};
+  for (const tab of live) {
+    for (const cat of tab.categories || []) categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+  }
+  const now = new Date();
+  const catalogIndex = {
+    lastUpdated: now.toISOString(),
+    totalCount: live.length,
+    items: Object.fromEntries(live.map((tab) => [tab.id, toTabSummary(tab)])),
+    categoryCounts,
+  };
+  console.log(`
+Uploading catalog summary (${live.length} approved public tabs) to meta/catalog_index...`);
+  await db.collection('meta').doc('catalog_index').set(catalogIndex);
+
+  const songDirDoc = {
+    version: 1,
+    lastUpdated: Math.floor(now.getTime() / 1000),
+    totalCount: live.length,
+    songs: live.map((tab) => toCompactEntry(tab, tab.updatedAt)),
+  };
+  console.log(`Uploading compact song directory to meta/song_directory...`);
   await db.collection('meta').doc('song_directory').set(songDirDoc);
-  console.log(`✓ meta/song_directory uploaded successfully!`);
+  console.log(`Meta docs rebuilt.`);
 
   console.log(`\n======================================================`);
   console.log(`ALL ${tabs.length} SONGS SUCCESSFULLY SEEDED TO FIRESTORE!`);

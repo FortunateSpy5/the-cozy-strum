@@ -14,6 +14,7 @@ import { getFirebaseDb } from './config';
 import type { CloudTab, TabSummary, CatalogIndexDoc, SongCategory } from './types';
 import { CATALOG_CACHE_KEY } from './tabsService';
 import { syncDirectoryEntry, toCompactEntry } from './directorySync';
+import { toTabSummary } from './catalogSummary';
 
 export async function getPendingSubmissions(): Promise<CloudTab[]> {
   const db = getFirebaseDb();
@@ -51,25 +52,7 @@ export async function approveSubmission(tab: CloudTab): Promise<void> {
   const tabRef = doc(db, 'tabs', tab.id);
   const metaRef = doc(db, 'meta', 'catalog_index');
 
-  const summary: TabSummary = {
-    id: tab.id,
-    slug: tab.slug,
-    title: tab.title,
-    artist: tab.artist,
-    categories: tab.categories || [],
-    instrument: tab.instrument,
-    tuning: tab.tuning,
-    capo: tab.capo,
-    difficulty: tab.difficulty,
-    isFingerstyle: tab.isFingerstyle,
-    chordsUsed: tab.chordsUsed || [],
-    updatedAt: now,
-    ...(tab.album ? { album: tab.album } : {}),
-    ...(tab.releaseYear ? { releaseYear: tab.releaseYear } : {}),
-    ...(tab.bpm ? { bpm: tab.bpm } : {}),
-    ...(tab.key ? { key: tab.key } : {}),
-    ...(tab.timeSignature ? { timeSignature: tab.timeSignature } : {}),
-  };
+  const summary = toTabSummary(tab, now);
 
   const approved = await runTransaction(db, async (txn) => {
     const tabSnap = await txn.get(tabRef);
@@ -139,26 +122,7 @@ export async function rebuildCatalogIndex(): Promise<number> {
 
   snap.docs.forEach((docSnap) => {
     const data = docSnap.data() as CloudTab;
-    items[data.id] = {
-      id: data.id,
-      slug: data.slug,
-      title: data.title,
-      artist: data.artist,
-      album: data.album,
-      releaseYear: data.releaseYear,
-      category: data.category,
-      categories: data.categories || [],
-      instrument: data.instrument,
-      tuning: data.tuning,
-      capo: data.capo,
-      bpm: data.bpm,
-      key: data.key,
-      timeSignature: data.timeSignature,
-      difficulty: data.difficulty,
-      isFingerstyle: data.isFingerstyle,
-      chordsUsed: data.chordsUsed || [],
-      updatedAt: data.updatedAt,
-    };
+    items[data.id] = toTabSummary(data);
 
     for (const cat of data.categories || []) {
       categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;

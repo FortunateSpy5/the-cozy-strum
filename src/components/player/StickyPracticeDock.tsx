@@ -1,6 +1,8 @@
 import React from 'react';
 import { Play, Pause, Columns2, Music, Guitar, Clock, Keyboard } from 'lucide-react';
 import type { Instrument } from '../../lib/types';
+import { SpeedStepper } from './SpeedStepper';
+import { STEP_BTN } from './dockStyles';
 
 interface StickyPracticeDockProps {
   isScrolling: boolean; scrollSpeed: number; semitones: number;
@@ -16,7 +18,6 @@ interface StickyPracticeDockProps {
   mobileMenu?: React.ReactNode; // phone-only overflow menu
 }
 
-const STEP_BTN = 'px-1.5 sm:px-2.5 py-1.5 min-h-[44px] min-w-[36px] sm:min-w-[44px] flex items-center justify-center hover:text-terracotta rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta font-bold';
 const DOCK_ICON_BTN = 'p-2 min-h-[44px] min-w-[44px] rounded-xl bg-canvas border border-warm hover:border-terracotta text-espresso items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2';
 
 export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
@@ -42,30 +43,7 @@ export const StickyPracticeDock: React.FC<StickyPracticeDockProps> = ({
             <span className="hidden sm:inline">{isScrolling ? 'Pause' : 'Auto-Scroll'}</span>
           </button>
 
-          {/* Speed Adjust */}
-          <div role="group" aria-label="Auto-scroll speed" className="inline-flex items-center rounded-xl bg-canvas border border-warm p-0.5 text-xs font-mono">
-            <button
-              onClick={() => onChangeSpeed(-0.5)}
-              type="button"
-              className={STEP_BTN}
-              title="Slower speed (Down Arrow)"
-              aria-label="Decrease scroll speed"
-            >
-              -
-            </button>
-            <span className="px-0.5 sm:px-1 font-bold text-espresso min-w-[30px] sm:min-w-[40px] text-center" aria-label={`Current speed ${scrollSpeed.toFixed(1)}x`}>
-              {scrollSpeed.toFixed(1)}x
-            </span>
-            <button
-              onClick={() => onChangeSpeed(0.5)}
-              type="button"
-              className={STEP_BTN}
-              title="Faster speed (Up Arrow)"
-              aria-label="Increase scroll speed"
-            >
-              +
-            </button>
-          </div>
+          <SpeedStepper scrollSpeed={scrollSpeed} onChangeSpeed={onChangeSpeed} />
         </div>
 
         {/* Center: Transpose Controls */}

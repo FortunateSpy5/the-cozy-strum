@@ -17,13 +17,13 @@ flowchart TD
     end
 
     subgraph ClientCache ["Near-Zero Read Multi-Layer Cache"]
-        LocalTtl["localStorage Catalog Cache<br/>(15-minute TTL: cozy_strum_catalog_cache)"]
-        IndexedDb["IndexedDB persistentLocalCache<br/>(Firebase v11 Tab Documents)"]
+        LocalTtl["localStorage Caches<br/>(catalog 15 min: cozy_strum_catalog_cache_v2<br/>directory 24 h: cozy_strum_dir_v2)"]
+        IndexedDb["IndexedDB persistentLocalCache<br/>(Firestore Tab Documents)"]
     end
 
     subgraph ClientRuntime ["Client Runtime (Browser Islands)"]
         UserMenu["UserMenuIsland.tsx<br/>(client:idle)"]
-        LibraryIsland["LibraryIsland.tsx<br/>(client:load)"]
+        ExploreIsland["ExploreDirectoryIsland.tsx<br/>(client:load)"]
         PlayerIsland["TabPlayerIsland.tsx<br/>(client:load)"]
         ImporterIsland["TabImporterIsland.tsx<br/>(client:load)"]
     end
@@ -34,7 +34,7 @@ flowchart TD
     end
 
     CatalogIndex -.->|1 read every 15 min| LocalTtl
-    LocalTtl --> LibraryIsland
+    LocalTtl --> ExploreIsland
     TabDocs -.->|getDocFromCache First| IndexedDb
     IndexedDb --> PlayerIsland
     UserProfiles <--> UserMenu
@@ -52,8 +52,8 @@ To prevent expensive Firestore document reads on high-traffic static deployments
 | Layer | Implementation | Read Impact |
 |---|---|---|
 | **1. Catalog Index Document (`meta/catalog_index`)** | A single document stores summaries of all approved public songs (`id`, `title`, `artist`, `instrument`, `tuning`, `capo`, `difficulty`, `isFingerstyle`, `chordsUsed`, `updatedAt`). The homepage loads in **1 single read** regardless of catalog size. | Reduces homepage cost from $N$ reads to 1 read. |
-| **2. `localStorage` TTL Caching** | The parsed `meta/catalog_index` is stored in browser `localStorage` (`cozy_strum_catalog_cache`) with a 15-minute expiration timestamp. | **0 reads** on page refreshes and repeat homepage visits within 15 minutes. |
-| **3. `getDocFromCache` First** | When navigating to `/tab?id=xyz`, the client calls `getDocFromCache(docRef)`. If present and the cached `updatedAt` matches the catalog index, Firestore is never queried. | **0 reads** on repeat practice sessions for songs in local cache. |
+| **2. `localStorage` TTL Caching** | The parsed `meta/catalog_index` is stored in browser `localStorage` (`cozy_strum_catalog_cache_v2`) with a 15-minute expiration timestamp. The compact `meta/song_directory` used by search and `/explore` is cached for 24 hours (`cozy_strum_dir_v2`). Keys are versioned so caches from older id/data formats are ignored. | **0 reads** on page refreshes and repeat homepage visits within 15 minutes. |
+| **3. `getDocFromCache` First** | When navigating to `/tab?id=xyz`, the client calls `getDocFromCache(docRef)` only if the catalog index vouches for the tab. If the cached `updatedAt` is current, Firestore is never queried. There is no bundled content fallback, so DMCA takedowns always apply. | **0 reads** on repeat practice sessions for songs in local cache. |
 | **4. Debounced User Preference Writes** | Real-time adjustments to Transpose or Capo in the player UI update local memory instantly and debounce updates to `users/{uid}` by 2500ms. | Prevents write spikes during rapid key transpositions. |
 
 ---
@@ -73,6 +73,7 @@ export interface TabSummary {
   releaseYear?: number;
   category?: string;
   categories: SongCategory[];
+  language?: 'english' | 'hindi' | 'bengali' | 'misc'; // browse language; inferred if missing
   instrument: 'guitar' | 'ukulele';
   tuning: string;
   capo: number;
@@ -93,6 +94,9 @@ export interface CatalogIndexDoc {
 ```
 
 ### 3.2 `tabs/{tabId}`
+
+Catalog tab ids equal their slug (e.g. `hotel-california`). Ids used to be `seed-<slug>`. Legacy ids from bookmarks, setlists, and recently-played lists are mapped by `normalizeTabId` (`src/lib/tabIds.ts`).
+
 ```typescript
 export interface CloudTab extends TabSummary {
   content: string; // Full raw tab and lyric text
@@ -108,6 +112,26 @@ export interface CloudTab extends TabSummary {
   createdAt: string;
 }
 ```
+
+---
+
+### 3.3 `meta/song_directory`
+```typescript
+interface CompactSongEntry {
+  i: string;            // tab id (slug)
+  t: string;            // title
+  a: string;            // artist
+  ins: 'g' | 'u';       // guitar / ukulele
+  d: 1 | 2 | 3;         // difficulty
+  f?: 1;                // fingerstyle
+  l?: 'en' | 'hi' | 'bn' | 'mx'; // language
+  u: number;            // updatedAt, epoch seconds
+}
+```
+Rebuilt by `scripts/seed_firestore.ts` from all approved public tabs. Kept in sync on approval and DMCA removal by `src/lib/firebase/directorySync.ts`.
+
+### 3.4 `setlists/{setlistId}`
+Ordered `tabIds` (catalog ids) owned by `ownerUid`. Signed-out users get the same shape in `localStorage` (`cozy_strum_local_setlists`). The "Add to list" menu (`components/setlists/AddToListButton.tsx`) loads lists only when first opened.
 
 ---
 

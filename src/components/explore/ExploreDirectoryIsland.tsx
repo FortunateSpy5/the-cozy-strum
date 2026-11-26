@@ -1,38 +1,30 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowRight, Guitar, Music } from 'lucide-react';
 import {
   getSongDirectory,
   getFallbackSongDirectory,
   syncSongDirectory,
   filterSongDirectory,
-  difficultyLabel,
+  withLanguages,
+  countByLanguage,
   DIRECTORY_CACHE_KEY,
 } from '../../lib/firebase/songDirectoryService';
 import type { CompactSongEntry } from '../../lib/firebase/types';
 import { ExploreFilterBar } from './ExploreFilterBar';
 import { ExplorePagination } from './ExplorePagination';
+import { ExploreSongRow } from './ExploreSongRow';
+import { LanguageFilterChips } from './LanguageFilterChips';
+import { isSongLanguage, type SongLanguage } from '../../lib/language';
 
 const PAGE_SIZE = 24;
 
 export function ExploreDirectoryIsland(): React.JSX.Element {
-  const [songs, setSongs] = useState<CompactSongEntry[]>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const raw = localStorage.getItem(DIRECTORY_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.data?.songs?.length > 0) return parsed.data.songs;
-        }
-      } catch {
-        // Fallback to local catalog
-      }
-    }
-    return getFallbackSongDirectory().songs;
-  });
+  // Server and first client render both use the bundled list (no hydration mismatch); cache/network follow.
+  const [songs, setSongs] = useState<CompactSongEntry[]>(() => getFallbackSongDirectory().songs);
   const [isSyncing, setIsSyncing] = useState(false);
   const [query, setQuery] = useState('');
   const [instrument, setInstrument] = useState<'all' | 'guitar' | 'ukulele'>('all');
   const [fingerstyleOnly, setFingerstyleOnly] = useState(false);
+  const [language, setLanguage] = useState<SongLanguage | 'all'>('all');
   const [sortBy, setSortBy] = useState<'title' | 'artist'>('title');
   const [page, setPage] = useState(1);
 
@@ -43,37 +35,57 @@ export function ExploreDirectoryIsland(): React.JSX.Element {
       if (initialQuery) {
         setQuery(initialQuery);
       }
+      const initialLang = params.get('lang');
+      if (isSongLanguage(initialLang)) setLanguage(initialLang);
+    }
+    try {
+      const cached = JSON.parse(localStorage.getItem(DIRECTORY_CACHE_KEY) ?? 'null');
+      if (cached?.data?.songs?.length > 0) setSongs(withLanguages(cached.data.songs));
+    } catch {
+      // Ignore unreadable cache
     }
     getSongDirectory().then((doc) => {
-      if (doc?.songs?.length) setSongs(doc.songs);
+      if (doc?.songs?.length) setSongs(withLanguages(doc.songs));
     });
   }, []);
 
+  const syncUrlParam = (key: string, value: string) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    window.history.replaceState({}, '', url.toString());
+  };
+
   const handleQueryChange = (newQuery: string) => {
     setQuery(newQuery);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      if (newQuery.trim()) {
-        url.searchParams.set('q', newQuery);
-      } else {
-        url.searchParams.delete('q');
-      }
-      window.history.replaceState({}, '', url.toString());
-    }
+    syncUrlParam('q', newQuery.trim() ? newQuery : '');
+  };
+
+  const handleLanguageChange = (next: SongLanguage | 'all') => {
+    setLanguage(next);
+    syncUrlParam('lang', next === 'all' ? '' : next);
   };
 
   const handleSync = async () => {
     setIsSyncing(true);
     try {
       const doc = await syncSongDirectory();
-      if (doc?.songs?.length) setSongs(doc.songs);
+      if (doc?.songs?.length) setSongs(withLanguages(doc.songs));
     } finally {
       setIsSyncing(false);
     }
   };
 
+  // Language counts follow the other filters, so chips show what each language would return.
+  const baseSongs = useMemo(
+    () => filterSongDirectory(songs, query, instrument, fingerstyleOnly),
+    [songs, query, instrument, fingerstyleOnly]
+  );
+  const languageCounts = useMemo(() => countByLanguage(baseSongs), [baseSongs]);
+
   const filteredSongs = useMemo(() => {
-    const list = filterSongDirectory(songs, query, instrument, fingerstyleOnly);
+    const list = language === 'all' ? [...baseSongs] : filterSongDirectory(baseSongs, '', 'all', false, language);
     return list.sort((a, b) => {
       if (sortBy === 'artist') {
         const cmp = a.a.localeCompare(b.a);
@@ -81,11 +93,11 @@ export function ExploreDirectoryIsland(): React.JSX.Element {
       }
       return a.t.localeCompare(b.t);
     });
-  }, [songs, query, instrument, fingerstyleOnly, sortBy]);
+  }, [baseSongs, language, sortBy]);
 
   useEffect(() => {
     setPage(1);
-  }, [query, instrument, fingerstyleOnly, sortBy]);
+  }, [query, instrument, fingerstyleOnly, language, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSongs.length / PAGE_SIZE));
   const paginatedSongs = useMemo(() => {
@@ -103,56 +115,27 @@ export function ExploreDirectoryIsland(): React.JSX.Element {
         isSyncing={isSyncing} onSync={handleSync}
       />
 
+      <LanguageFilterChips
+        value={language} counts={languageCounts} total={baseSongs.length} onChange={handleLanguageChange}
+      />
+
       <div className="flex items-center justify-between text-xs text-walnut px-1">
         <span>
           Showing <strong className="text-espresso font-semibold">{filteredSongs.length}</strong> songs
           {totalPages > 1 && ` (Page ${page} of ${totalPages})`}
         </span>
-        <span className="font-mono text-[11px] text-walnut/70">1-Doc Cached Directory</span>
       </div>
 
       {paginatedSongs.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-surface border border-warm">
-          <p className="font-serif text-base font-bold text-espresso">No songs matched &ldquo;{query}&rdquo;</p>
-          <p className="text-xs text-walnut mt-1">Try clearing your search query or instrument toggle.</p>
+          <p className="font-serif text-base font-bold text-espresso">
+            {query ? <>No songs matched &ldquo;{query}&rdquo;</> : 'No songs match these filters'}
+          </p>
+          <p className="text-xs text-walnut mt-1">Try clearing your search, language, or instrument filters.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {paginatedSongs.map((song) => {
-            const isUke = song.ins === 'u';
-            const diff = difficultyLabel(song.d);
-            return (
-              <a
-                key={song.i}
-                href={`/tab?id=${encodeURIComponent(song.i)}`}
-                className="group p-3.5 rounded-xl bg-surface border border-warm hover:border-terracotta hover:shadow-xs transition-all flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-canvas border border-warm flex items-center justify-center text-terracotta shrink-0 group-hover:scale-105 transition-transform">
-                    {isUke ? <Music className="w-4 h-4" /> : <Guitar className="w-4 h-4" />}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-serif font-bold text-sm text-espresso group-hover:text-terracotta transition-colors truncate">
-                      {song.t}
-                    </h3>
-                    <p className="text-xs text-walnut truncate">{song.a}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas border border-warm text-walnut">
-                    {diff}
-                  </span>
-                  {song.f === 1 && (
-                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
-                      Fingerstyle
-                    </span>
-                  )}
-                  <ArrowRight className="w-4 h-4 text-walnut group-hover:text-terracotta transition-colors ml-1" />
-                </div>
-              </a>
-            );
-          })}
+          {paginatedSongs.map((song) => <ExploreSongRow key={song.i} song={song} />)}
         </div>
       )}
 

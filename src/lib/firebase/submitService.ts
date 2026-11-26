@@ -4,6 +4,7 @@ import { getFirebaseDb } from './config';
 import type { CloudTab, TabStatus, TabVisibility } from './types';
 import type { SongCategory, Difficulty, Instrument } from '../types';
 import { parseSongText } from '../parser/songParser';
+import { inferLanguage, type SongLanguage } from '../language';
 import { saveUserTab } from '../storage/tabStorage';
 
 export interface TabSubmissionInput {
@@ -12,6 +13,8 @@ export interface TabSubmissionInput {
   album?: string;
   releaseYear?: number;
   categories: SongCategory[];
+  /** Explicit language; inferred from categories/title when omitted. */
+  language?: SongLanguage;
   instrument: Instrument;
   tuning: string;
   capo: number;
@@ -71,6 +74,7 @@ export async function submitTab(
     title,
     artist,
     categories: input.categories.slice(0, 8),
+    language: input.language ?? inferLanguage(input.categories, title),
     instrument: input.instrument,
     tuning: input.tuning,
     capo,

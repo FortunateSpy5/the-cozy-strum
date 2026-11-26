@@ -52,7 +52,7 @@ export function ChordLyricBlock({ chords, lyric, columns, fontClass, onChordClic
   const hasChords = chords.length > 0;
 
   return (
-    <div className="break-inside-avoid" aria-label={hasChords ? `Chords: ${chords.map((c) => c.chord).join(', ')}` : undefined}>
+    <div className="break-inside-avoid" role={hasChords ? 'group' : undefined} aria-label={hasChords ? `Chords: ${chords.map((c) => c.chord).join(', ')}` : undefined}>
       {rows.map((row, i) => (
         <React.Fragment key={`row-${i}`}>
           {hasChords && (row.chords.length > 0 || i === 0) && (

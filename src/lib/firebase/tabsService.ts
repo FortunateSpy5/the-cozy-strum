@@ -7,7 +7,8 @@ import { getFirebaseDb } from './config';
 import type { CloudTab, CatalogIndexDoc, TabSummary, SongCategory } from './types';
 import rawSummary from './catalogSummaryData.json';
 
-export const CATALOG_CACHE_KEY = 'cozy_strum_catalog_cache';
+// v2: catalog ids lost their `seed-` prefix; older caches hold the old ids.
+export const CATALOG_CACHE_KEY = 'cozy_strum_catalog_cache_v2';
 const TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 interface CachedCatalog {

@@ -1,25 +1,26 @@
 import type { RecentSongItem } from '../firebase/types';
+import { normalizeTabId } from '../tabIds';
 
 const RECENT_SONGS_KEY = 'cozy_strum_recent_songs';
 const MAX_RECENT_SONGS = 8;
 
 export const STARTER_PRACTICE_SONGS: RecentSongItem[] = [
   {
-    id: 'seed-acoustic-strumming',
+    id: 'wonderwall-acoustic',
     title: 'Wonderwall',
     artist: 'Oasis',
     instrument: 'guitar',
     openedAt: 1700000000000,
   },
   {
-    id: 'seed-fingerstyle-blues',
+    id: 'dust-in-the-wind',
     title: 'Dust in the Wind',
     artist: 'Kansas',
     instrument: 'guitar',
     openedAt: 1700000001000,
   },
   {
-    id: 'seed-ukulele-island',
+    id: 'riptide-ukulele',
     title: 'Riptide (Ukulele Edition)',
     artist: 'Vance Joy',
     instrument: 'ukulele',
@@ -34,7 +35,7 @@ export function getRecentSongs(): RecentSongItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is RecentSongItem => {
+    const valid = parsed.filter((item): item is RecentSongItem => {
       return Boolean(
         item &&
         typeof item.id === 'string' &&
@@ -43,6 +44,11 @@ export function getRecentSongs(): RecentSongItem[] {
         (item.instrument === 'guitar' || item.instrument === 'ukulele')
       );
     });
+    // Upgrade legacy `seed-…` ids and drop duplicates they collapse into.
+    const seen = new Set<string>();
+    return valid
+      .map((item) => ({ ...item, id: normalizeTabId(item.id) }))
+      .filter((item) => !seen.has(item.id) && Boolean(seen.add(item.id)));
   } catch {
     return [];
   }

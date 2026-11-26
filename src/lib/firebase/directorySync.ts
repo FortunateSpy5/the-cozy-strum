@@ -2,8 +2,10 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import type { Firestore } from 'firebase/firestore';
 import type { CloudTab, CompactSongEntry, SongDirectoryDoc } from './types';
 import { DIRECTORY_CACHE_KEY } from './songDirectoryService';
+import { resolveLanguage, toLanguageCode } from '../language';
 
-type DirectorySource = Pick<CloudTab, 'id' | 'title' | 'artist' | 'instrument' | 'difficulty' | 'isFingerstyle'>;
+type DirectorySource = Pick<CloudTab, 'id' | 'title' | 'artist' | 'instrument' | 'difficulty' | 'isFingerstyle'> &
+  Partial<Pick<CloudTab, 'language' | 'categories'>>;
 
 const DIFFICULTY_CODE: Record<CloudTab['difficulty'], CompactSongEntry['d']> = {
   Beginner: 1,
@@ -24,6 +26,7 @@ export function toCompactEntry(tab: DirectorySource, updatedAtIso: string): Comp
     ins: tab.instrument === 'ukulele' ? 'u' : 'g',
     d: DIFFICULTY_CODE[tab.difficulty] ?? 1,
     ...(tab.isFingerstyle ? { f: 1 as const } : {}),
+    l: toLanguageCode(resolveLanguage(tab)),
     u: toEpochSeconds(updatedAtIso),
   };
 }

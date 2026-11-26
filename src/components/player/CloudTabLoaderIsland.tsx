@@ -4,6 +4,7 @@ import type { CloudTab } from '../../lib/firebase/types';
 import { getTabById, getCatalogIndex } from '../../lib/firebase/tabsService';
 import { recordRecentSong } from '../../lib/storage/recentSongsStorage';
 import { TabPlayerIsland } from './TabPlayerIsland';
+import { isLegacyTabId, normalizeTabId } from '../../lib/tabIds';
 
 export function CloudTabLoaderIsland(): React.JSX.Element {
   const [tab, setTab] = useState<CloudTab | null>(null);
@@ -22,6 +23,15 @@ export function CloudTabLoaderIsland(): React.JSX.Element {
         }
       }
 
+      if (tabId && isLegacyTabId(tabId)) {
+        // Old `seed-…` links: switch to the current id and tidy the address bar.
+        tabId = normalizeTabId(tabId);
+        const url = new URL(window.location.href);
+        url.searchParams.delete('slug');
+        url.searchParams.set('id', tabId);
+        window.history.replaceState({}, '', url.toString());
+      }
+
       if (tabId) {
         const isForce = params.has('force') || params.has('refresh');
         let expectedUpdatedAt: string | undefined;
@@ -31,7 +41,7 @@ export function CloudTabLoaderIsland(): React.JSX.Element {
           const catalog = await getCatalogIndex(isForce);
           const summary = catalog.items[tabId] || Object.values(catalog.items).find((s) => s.slug === tabId);
           if (summary) {
-            resolvedDocId = summary.id;
+            resolvedDocId = normalizeTabId(summary.id);
             expectedUpdatedAt = isForce ? '9999-12-31T23:59:59.999Z' : summary.updatedAt;
           }
         } catch {
@@ -102,6 +112,7 @@ export function CloudTabLoaderIsland(): React.JSX.Element {
       metadata={{
         title: tab.title,
         artist: tab.artist,
+        id: tab.id,
         slug: tab.slug || tab.id,
         instrument: tab.instrument,
         tuning: tab.tuning,

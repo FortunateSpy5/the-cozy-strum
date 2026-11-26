@@ -31,8 +31,9 @@ npx tsx --test --test-name-pattern="transposes C" tests/music_tab_audit.test.ts 
 There is no separate lint step. `astro check` inside `npm run build` is the type gate. Run `npm test` and `npm run build` before you call work done.
 
 Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gitignored, so never commit it.
-- `npx tsx scripts/seed_firestore.ts` writes `src/lib/firebase/catalogSeedData.json` to `tabs/*` and rebuilds `meta/catalog_index` and `meta/song_directory` (from `songDirectoryFallback.json`).
+- `npx tsx scripts/seed_firestore.ts` writes `src/lib/firebase/catalogSeedData.json` to `tabs/*`. It then rebuilds `meta/catalog_index` and `meta/song_directory` from **every approved public tab in Firestore**, so community-approved songs survive a reseed.
 - `npx tsx scripts/verify_firestore.ts` checks what is live.
+- `npx tsx scripts/migrate_legacy_ids.ts [--apply]` was a one-off cleanup of the old `seed-<slug>` tab ids (catalog ids are now the slug). Without `--apply` it only prints what it would change. With `--apply` it backs up to `firestore-backups/` (gitignored), then deletes the replaced docs and rewrites ids in favorites and setlists. Old ids still arrive from bookmarks and browser storage, so read paths map them through `normalizeTabId` (`src/lib/tabIds.ts`).
 
 `tools/chord-sync/` is a standalone offline Python CLI (LRCLIB synced lyrics + local audio chord detection → ASCII tabs, with an optional Firestore upload). It is not part of the web build. See its README.
 
@@ -60,7 +61,7 @@ Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gi
 | Route | Island | Purpose |
 |---|---|---|
 | `/` | `home/PracticeDeskIsland` | Search, recently played, hub cards (0 Firestore reads on mount) |
-| `/explore` | `explore/ExploreDirectoryIsland` | Full song directory with filters and pagination |
+| `/explore` | `explore/ExploreDirectoryIsland` | Full song directory with language chips (`?lang=hindi`), filters, pagination, and per-row add-to-list |
 | `/tab?id=…` | `player/CloudTabLoaderIsland` → `TabPlayerIsland` | Cloud song player. Netlify rewrites `/tabs/*` here. |
 | `/player?slug=…` | `player/CustomTabLoaderIsland` → `TabPlayerIsland` | Player for tabs saved in `localStorage` |
 | `/import` | `import/TabImporterIsland` | Quick Paste Studio with backup/restore |
@@ -69,9 +70,12 @@ Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gi
 | `/admin`, `/dmca` | `admin/AdminDashboardIsland`, `dmca/DmcaFormIsland` | Moderation, catalog index rebuild, DMCA queue |
 
 **Near-zero-read data tiers.** These are the core design constraint (details in `docs/ARCHITECTURE.md` and `docs/ZERO_READ_UX_PLAN.md`):
-- `meta/song_directory` is one compact document (short keys `i,t,a,ins,d,f,u`) used for search and `/explore`. `songDirectoryService.ts` caches it in `localStorage` (`cozy_strum_dir_v1`, 24h TTL) and falls back to the bundled `songDirectoryFallback.json`. It loads only when the user focuses search or opens `/explore`.
-- `meta/catalog_index` is a richer summary map (`tabsService.ts`, `cozy_strum_catalog_cache`, 15-minute TTL), with the bundled `catalogSummaryData.json` as fallback.
+- `meta/song_directory` is one compact document (short keys `i,t,a,ins,d,f,l,u`, where `l` is the language code) used for search and `/explore`. `songDirectoryService.ts` caches it in `localStorage` (`cozy_strum_dir_v2`, 24h TTL) and falls back to the bundled `songDirectoryFallback.json`. It loads only when the user focuses search or opens `/explore`.
+- **Cache keys are versioned.** Bump the `_vN` suffix whenever cached data changes shape or ids, so stale browser caches are ignored rather than misread. v2 was introduced when ids dropped the `seed-` prefix.
+- `meta/catalog_index` is a richer summary map (`tabsService.ts`, `cozy_strum_catalog_cache_v2`, 15-minute TTL), with the bundled `catalogSummaryData.json` as fallback.
 - `tabs/{id}` holds full content. `getTabById` trusts `getDocFromCache` only when the catalog vouches for the tab (passes `expectedUpdatedAt`) and the cached copy is fresh. Otherwise it reads from the server. There is deliberately **no bundled content fallback**, so DMCA takedowns and visibility rules always apply. Never import `catalogSeedData.json` from `src/` (a test enforces this).
+- **Languages** (`src/lib/language.ts`: English, Hindi, Bengali, Misc) are the top-level browse dimension, separate from genre `categories`. Tabs store `language`. Older docs without it fall back to `resolveLanguage` (inferred from genre and title script), and older directory entries get `l` from the bundled fallback (`withLanguages`).
+- **Lists** are setlists (`setlistService.ts`, with a `localStorage` fallback when signed out). Setlist `tabIds` hold catalog **ids**, not slugs. `components/setlists/setlistStore.ts` shares one lazily loaded copy across every `AddToListButton` on a page.
 - Player preferences (capo, transpose, scroll speed) are written to `users/{uid}` with a debounce.
 - New features must not add per-page-view collection queries. Read from these tiers or from `localStorage`.
 - `catalogSeedData.json` (full content) is read only by `scripts/seed_firestore.ts` and tests. `catalogSummaryData.json` and `songDirectoryFallback.json` are the client's offline list fallbacks. Keep all three consistent when you add songs.
@@ -83,6 +87,7 @@ Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gi
 1. `parser/classifier.ts` (`classifyLine`: section header, chord line, ASCII tab line, or lyric)
 2. `parser/chordExtractor.ts` (chord tokens with column positions; `reconstructChordLine` re-pads after transposing)
 3. `parser/songParser.ts` (`parseSongText` → `SongAst`)
+4. `parser/lineWrap.ts` (`wrapChordLyricPair`: on narrow screens a chord line and its lyric wrap together at the same column. `TabRenderer` pairs the lines, `useMonoColumns` measures how many characters fit, and `ChordLyricBlock` renders them.)
 
 The music code lives in `src/lib/music/`:
 - `transpose.ts`: semitone shifts, enharmonics, slash chords, capo math
@@ -119,7 +124,8 @@ The metronome uses Web Audio (`lib/music/audioMetronome.ts`).
 
 ### Rule 4: Strict hydration boundaries
 - Pages, `BaseLayout`, `Header`, and `Footer` stay zero-JS `.astro` files. Interactivity belongs in React islands, mounted with `client:load`, or with `client:idle` for anything not needed at first paint.
-- Keep Firebase out of islands that do not need it. Load heavy data (such as `catalogSeedData.json`) with dynamic `import()` only.
+- Keep Firebase out of islands that do not need it. Load heavy data with dynamic `import()`. Never bundle full song content (`catalogSeedData.json`) at all.
+- Phone navigation is a zero-JS `<details>` menu (`common/MobileNavMenu.astro`). Secondary player tools on phones live in the dock's "More" menu (`player/MobileDockMenu.tsx`).
 
 ### Rule 5: Scope boundaries
 - The app supports chords over lyrics, ChordPro `[Am]`, and ASCII monospace tabs (`e|---0---|`).
