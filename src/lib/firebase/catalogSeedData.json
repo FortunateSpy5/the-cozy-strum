@@ -9710,5 +9710,50 @@
     "viewsCount": 0,
     "createdAt": "2026-11-26T15:16:57.113Z",
     "updatedAt": "2026-11-26T15:16:57.113Z"
+  },
+  {
+    "id": "ob-la-di-ob-la-da",
+    "slug": "ob-la-di-ob-la-da",
+    "title": "Ob-La-Di, Ob-La-Da",
+    "artist": "The Beatles",
+    "album": "The Beatles (White Album)",
+    "releaseYear": 1968,
+    "category": "Classic Rock",
+    "categories": [
+      "Classic Rock",
+      "Pop",
+      "Acoustic",
+      "Campfire"
+    ],
+    "language": "english",
+    "instrument": "guitar",
+    "tuning": "Standard (E A D G B E)",
+    "capo": 1,
+    "bpm": 113,
+    "key": "Bb",
+    "timeSignature": "4/4",
+    "difficulty": "Intermediate",
+    "isFingerstyle": false,
+    "strummingPattern": "X U X U X U X U",
+    "content": "[Intro]\nE     A     A     A     A\n\n[Verse 1]\nA                           E\nDesmond has a barrow in the market place,\nE7                       A\nMolly is a singer in the band.\nA7                             D\nDesmond says to Molly, girl, I like your face\n          A                E                A\nAnd Molly says this as she takes him by the hand,\n\n[Chorus]\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\n\n[Verse 2]\nA                              E\nDesmond takes a trolley to the jeweller's store.\nE7                         A\nBuys a twenty carat golden ring.\nA7                             D\nTakes it back to Molly waiting at the door.\n          A               E             A\nAnd as he gives it to her she begins to sing,\n\n[Chorus]\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\n\n[Bridge]\nD                                                      A Asus2 A A7\nIn a couple of years they have built a home sweet home.\nD\nWith a couple of kids running in the yard,\n   A/E               E\nOf Desmond and Molly Jones. (ha ha ha ha)\n\n[Verse 3]\nA                       E\nHappy ever after in the market place,\nE7                               A\nDesmond lets the children lend a hand.\nA7                               D\nMolly stays at home and does her pretty face\n           A                 E                 A\nAnd in the evening she still sings it with the band.\n\n[Chorus]\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\n\n[Bridge]\nD                                                      A Asus2 A A7\nIn a couple of years they have built a home sweet home.\nD\nWith a couple of kids running in the yard,\n   A/E               E\nOf Desmond and Molly Jones. (ha ha ha ha)\n\n[Verse 4]\nA                       E\nHappy ever after in the market place,\nE7                             A\nMolly lets the children lend a hand.\nA7                                 D\nDesmond stays at home and does her pretty face\n           A               E               A\nAnd in the evening she's a singer with the band.\n\n[Outro]\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         A\nLa-la how their life goes on.\nA                             E    F#m7\nOb-La-Di, Ob-La-Da, life goes on.. bra.\nA               E         F#m\nLa-la how their life goes on.\n                               E            A\nAnd if you want some fun, take Ob-La-Di-Bla-Da",
+    "chordsUsed": [
+      "E",
+      "A",
+      "E7",
+      "A7",
+      "D",
+      "F#m7",
+      "Asus2",
+      "A/E",
+      "F#m"
+    ],
+    "authorUid": "system-seed",
+    "authorName": "The Cozy Strum Archive",
+    "visibility": "public",
+    "status": "approved",
+    "favoritesCount": 0,
+    "viewsCount": 0,
+    "createdAt": "2026-11-28T20:08:47.319Z",
+    "updatedAt": "2026-11-28T20:08:47.319Z"
   }
 ]

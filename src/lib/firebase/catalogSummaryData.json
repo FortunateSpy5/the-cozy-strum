@@ -7872,5 +7872,41 @@
     "bpm": 110,
     "key": "D",
     "timeSignature": "6/8"
+  },
+  {
+    "id": "ob-la-di-ob-la-da",
+    "slug": "ob-la-di-ob-la-da",
+    "title": "Ob-La-Di, Ob-La-Da",
+    "artist": "The Beatles",
+    "categories": [
+      "Classic Rock",
+      "Pop",
+      "Acoustic",
+      "Campfire"
+    ],
+    "language": "english",
+    "instrument": "guitar",
+    "tuning": "Standard (E A D G B E)",
+    "capo": 1,
+    "difficulty": "Intermediate",
+    "isFingerstyle": false,
+    "chordsUsed": [
+      "E",
+      "A",
+      "E7",
+      "A7",
+      "D",
+      "F#m7",
+      "Asus2",
+      "A/E",
+      "F#m"
+    ],
+    "updatedAt": "2026-11-28T20:08:47.319Z",
+    "album": "The Beatles (White Album)",
+    "releaseYear": 1968,
+    "category": "Classic Rock",
+    "bpm": 113,
+    "key": "Bb",
+    "timeSignature": "4/4"
   }
 ]
