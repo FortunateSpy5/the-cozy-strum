@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/*
+ * Register the palette with Tailwind so every utility works with it, including
+ * opacity modifiers and variants: ring-terracotta, border-warm/60, bg-ink/50, …
+ * `inline` keeps the var() references, so light/dark switching still happens
+ * through the custom properties below.
+ */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-warm: var(--border-warm);
+  --color-espresso: var(--text-espresso);
+  --color-walnut: var(--text-walnut);
+  --color-terracotta: var(--accent-terracotta);
+  /* Fixed tones that do not flip with the theme. */
+  --color-cream: #EDE4D7; /* light text on dark surfaces */
+  --color-ink: #1A1410; /* modal scrims and dark overlays */
+}
+
 @layer base {
   :root {
     color-scheme: light;
@@ -42,13 +60,8 @@
   }
 }
 
-/* Cozy Custom Utilities */
-.bg-canvas { background-color: var(--bg-canvas); }
-.bg-surface { background-color: var(--bg-surface); }
-.border-warm { border-color: var(--border-warm); }
-.text-espresso { color: var(--text-espresso); }
-.text-walnut { color: var(--text-walnut); }
-.text-terracotta { color: var(--accent-terracotta); }
+/* Cozy custom utilities. The palette itself comes from @theme above; buttons use
+   a deeper terracotta than accents so white text stays readable in dark mode. */
 .bg-terracotta { background-color: var(--bg-btn-terracotta); }
 .text-amber { color: var(--accent-amber); }
 

@@ -47,7 +47,7 @@ export const MetronomeModal: React.FC<MetronomeModalProps> = ({ initialBpm = 100
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/40 backdrop-blur-xs p-4 [overscroll-behavior:contain]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-xs p-4 [overscroll-behavior:contain]"
     >
       <div className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-surface border border-warm shadow-2xl p-5 sm:p-6 relative">
         <button

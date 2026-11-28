@@ -45,7 +45,7 @@ export function CreateSetlistModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/50 backdrop-blur-xs animate-in fade-in duration-150 [overscroll-behavior:contain]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-xs animate-in fade-in duration-150 [overscroll-behavior:contain]"
     >
       <div className="w-full max-w-md rounded-2xl bg-surface border border-warm p-6 shadow-2xl relative">
         <button

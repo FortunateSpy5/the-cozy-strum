@@ -72,14 +72,14 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
   return (
     <aside
       aria-label="Stage mode setlist navigation"
-      className="sticky top-2 z-40 max-w-4xl mx-auto px-4 mb-4 animate-in fade-in slide-in-from-top-2 duration-200"
+      className="sticky top-[4.5rem] z-30 max-w-4xl mx-auto px-4 mb-4"
     >
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-espresso text-cream shadow-xl border border-warm/20">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-surface text-espresso shadow-lg border border-warm">
         <div className="flex items-center gap-2.5 min-w-0">
           <ListMusic className="w-4 h-4 text-terracotta shrink-0" aria-hidden="true" />
           <div className="truncate">
             <span className="text-[11px] font-mono text-terracotta uppercase tracking-wider block">Stage Mode</span>
-            <span className="font-serif font-bold text-xs sm:text-sm text-cream truncate block">
+            <span className="font-serif font-bold text-xs sm:text-sm text-espresso truncate block">
               {setlist.title} ({currentIndex + 1} of {totalSongs})
             </span>
           </div>
@@ -89,7 +89,7 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
           {hasPrev && prevTabId ? (
             <a
               href={getSongUrl(prevTabId, currentIndex - 1)}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-xl bg-warm/20 hover:bg-warm/30 text-xs font-medium text-cream inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-xl bg-canvas border border-warm hover:border-terracotta text-xs font-medium text-espresso inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
               title={`Previous: ${prevTitle}`}
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
               <span className="md:hidden">Prev</span>
             </a>
           ) : (
-            <span className="min-h-[40px] px-2 sm:px-3 py-1 rounded-xl text-xs font-medium text-cream/30 inline-flex items-center gap-1 opacity-50 cursor-not-allowed">
+            <span className="min-h-[40px] px-2 sm:px-3 py-1 rounded-xl text-xs font-medium text-walnut inline-flex items-center gap-1 opacity-50 cursor-not-allowed">
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Start</span>
             </span>
@@ -106,7 +106,7 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
           {hasNext && nextTabId ? (
             <a
               href={getSongUrl(nextTabId, currentIndex + 1)}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-xl bg-terracotta hover:bg-terracotta/90 text-xs font-semibold text-white inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1 rounded-xl bg-terracotta hover:opacity-90 text-xs font-semibold text-white inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
               title={`Next: ${nextTitle}`}
             >
               <span className="hidden md:inline truncate max-w-[120px]">{nextTitle}</span>
@@ -114,7 +114,7 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </a>
           ) : (
-            <span className="min-h-[40px] px-2 sm:px-3 py-1 rounded-xl text-xs font-medium text-cream/30 inline-flex items-center gap-1 opacity-50 cursor-not-allowed">
+            <span className="min-h-[40px] px-2 sm:px-3 py-1 rounded-xl text-xs font-medium text-walnut inline-flex items-center gap-1 opacity-50 cursor-not-allowed">
               <span className="hidden sm:inline">End</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </span>
@@ -122,7 +122,7 @@ export function SetlistGigDock({ currentTabId }: SetlistGigDockProps): React.JSX
 
           <a
             href={`/setlists`}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hover:bg-warm/20 text-cream/70 hover:text-cream transition-colors ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hover:bg-canvas text-walnut hover:text-espresso transition-colors ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
             title="Exit Stage Mode and return to Setlists"
             aria-label="Exit Stage Mode"
           >

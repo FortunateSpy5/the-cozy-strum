@@ -46,7 +46,7 @@ Firestore admin scripts need `serviceAccountKey.json` in the repo root. It is gi
 | Framework | Astro 5 (`output: 'static'`, strict TS) |
 | Islands | React 19 (`@astrojs/react`) |
 | Backend | Firebase JS SDK: Firestore (IndexedDB persistent cache) + Google Auth |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) with CSS custom properties in `src/styles/global.css` |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`). The palette (`canvas`, `surface`, `warm`, `espresso`, `walnut`, `terracotta`, plus fixed `cream` and `ink` for scrims) is registered in `@theme inline` in `src/styles/global.css`, bound to light/dark custom properties, so any utility or opacity works (`ring-terracotta`, `border-warm/60`, `bg-ink/50`). Add new colors there; a hand-written `.bg-x` class would beat Tailwind's `hover:`/`dark:` variants. |
 | Icons | `lucide-react` |
 | Typography | Fraunces (headings), Plus Jakarta Sans (UI), JetBrains Mono (tabs) |
 | Tests | Node `node:test` + `node:assert/strict` via `tsx` |
