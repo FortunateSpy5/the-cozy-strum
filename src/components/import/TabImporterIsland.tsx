@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Download, Bookmark, Sparkles, Check, ArrowRight, Archive } from 'lucide-react';
 import type { SongMetadata, UserTab } from '../../lib/types';
 import { parseSongText } from '../../lib/parser/songParser';
-import { saveUserTab, getUserTabBySlug } from '../../lib/storage/tabStorage';
+import { saveUserTab } from '../../lib/storage/tabStorage';
+import { loadEditSource } from './loadEditSource';
 import { generateMarkdownWithFrontmatter, downloadMarkdownFile } from '../../lib/storage/exportMd';
 import { MetadataForm } from './MetadataForm';
 import { BackupRestoreModal } from './BackupRestoreModal';
@@ -14,21 +15,20 @@ export const TabImporterIsland: React.FC = () => {
   const [metadata, setMetadata] = useState<SongMetadata>(getSampleMetadata);
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [isBackupModalOpen, setIsBackupModalOpen] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    const editSlug = new URLSearchParams(window.location.search).get('edit');
-    if (editSlug) {
-      const found = getUserTabBySlug(editSlug);
-      if (found) {
-        setRawText(found.content);
-        setMetadata({
-          title: found.title, artist: found.artist, instrument: found.instrument,
-          tuning: found.tuning, capo: found.capo, bpm: found.bpm, difficulty: found.difficulty,
-          strummingPattern: found.strummingPattern, tags: found.tags,
-          isFingerstyle: found.isFingerstyle, key: found.key, createdAt: found.createdAt
-        });
-      }
-    }
+    let active = true;
+    loadEditSource(new URLSearchParams(window.location.search))
+      .then((source) => {
+        if (!active || !source) return;
+        setRawText(source.content);
+        setMetadata(source.metadata);
+      })
+      .catch(() => setLoadError(true));
+    return () => {
+      active = false;
+    };
   }, []);
 
   const slug = useMemo(() => {
@@ -133,7 +133,9 @@ export const TabImporterIsland: React.FC = () => {
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-surface border border-warm">
         <div className="text-xs text-walnut" role="status" aria-live="polite">
-          {savedSlug ? (
+          {loadError && !savedSlug ? (
+            <span className="text-red-700 dark:text-red-300 font-semibold">Couldn't load that song to copy. Check your connection and reload.</span>
+          ) : savedSlug ? (
             <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-semibold">
               <Check className="w-4 h-4" aria-hidden="true" />
               Song saved to browser library!

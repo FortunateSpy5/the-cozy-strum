@@ -105,7 +105,7 @@ export const SongHeader: React.FC<SongHeaderProps> = ({
 
           {editSlug && (
             <a
-              href={`/import?edit=${encodeURIComponent(editSlug)}`}
+              href={metadata.isCustom ? `/import?edit=${encodeURIComponent(editSlug)}` : `/import?copy=${encodeURIComponent(metadata.id ?? editSlug)}`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl bg-canvas border border-warm hover:border-terracotta text-xs font-medium text-espresso transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta shadow-2xs"
               title="Edit chords, capo, or lyrics in the Quick Paste Studio"
             >
